@@ -15,7 +15,7 @@
    * Default languages
    * Timezone
    * Security auto updates
-   * Make the environment more confortable
+   * Make the environment more comfortable
 * RVM installation
 * Install passenger and nginx
 * Install mySql
