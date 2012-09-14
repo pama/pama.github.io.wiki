@@ -10,6 +10,7 @@ This tutorial describes my development setup base in Ubuntu server virtualizatio
    * Installation preparation
    * Create a new VPS
    * Ubuntu installation
+   * Network configuration
 *  Create rails environment
    * Basic configuration    
        * Make the environment more comfortable.
@@ -42,8 +43,14 @@ choose-a-virtual-cd-disk.png
 choose-a-virtual-dc-disk-file.png
 
 * Click in ok.
-* In 'Oracle VirtualBox Manager', select the new VPS entry and press start to launch the virtual machine and start the operational system installation.
+* In 'Oracle VirtualBox Manager' select the new VPS entry and press start to launch the virtual machine and start the operational system installation.
 
 ### Ubuntu installation
 
 The installation is straightforward. You can accept the majority of default values but you need to install OpenSSH Server. You will have that option in installation wizard.
+
+### Network Configuration
+
+If the VPS is running, stop it and in 'Oracle VirtualBox Manager' select the new VPS entry and click in 'Settings' icon. Then select 'Network' and in 'Adapter 1' select 'Bridged Adapter' in 'Network Adapter'.
+
+You can now start the VPS to configure Rails environment.
