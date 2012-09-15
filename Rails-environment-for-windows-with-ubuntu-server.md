@@ -52,14 +52,17 @@ The installation is straightforward. You can accept the majority of default valu
 
 ### Network Configuration
 
-If the VPS is running, stop it and in 'Oracle VirtualBox Manager' select the new VPS entry and click in 'Settings' icon. Then select 'Network' and in 'Adapter 1' select 'Bridged Adapter' in 'Network Adapter'.
 
-You can now start the VPS to configure Rails environment.
 
 ## Create rails environment
-### Add static IP
 
-Add a static IP to the VM
+### Network Configuration
+
+For accessing Ubuntu with SSH and, at the same time, have access to internet we need to configure our VPS for to use a Bridge connection.
+
+If the VPS is running, stop it and in 'Oracle VirtualBox Manager' select the new VPS entry and click in 'Settings' icon. Then select 'Network'. In 'Adapter 1' select 'Bridged Adapter' in 'Network Adapter'.
+
+In VPS console edit interfaces to define a static IP:
 
 ```
 $ sudo vim /etc/network/interfaces
@@ -75,14 +78,29 @@ iface eth0 inet static
         gateway 192.168.1.1
 ```
 
-You may need to change address and gateway IPs. Exit and reload:
+Address and gateway may be different in your netowork configuration. Save the file and reload:
 
 ```
 $ sudo ifdown eth0
 $ sudo ifup eth0
 ```
 
-And ping a website to see if you can reach it. If working as expected you can connect through SSH which is much easier than using VirtualBox console.
+Ping a website to see if you can reach it. I recommend a reboot, sometimes after the first reboot you loose connection to the Internet.
+
+If working as expected you can connect through SSH which is much easier than using VirtualBox console. If you can't ping an website you may need adjustments in local DNS servers. Try to pint 8.8.8.8 and if you get e reply:
+
+```
+$ sudo vim /etc/network/interfaces
+```
+
+And add to the file:
+
+```
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+```
+
+And try again to ping a website.
 
 ### Basic configuration
 
