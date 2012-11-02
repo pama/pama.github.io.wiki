@@ -2,7 +2,7 @@
 
 Ruby Windows community does an outstanding work to provide better tools for Windows users. However, in my personal experience sooner or later you will find yourself struggling with gems that don't work as expected. Moreover, ruby performance is an evident issue in Windows.
 
-This tutorial describes my development setup base in Ubuntu server virtualization.
+This tutorial describes my Microsoft Windows development setup through Ubuntu server virtualization.
 
 ## Document content
 
@@ -25,11 +25,12 @@ This tutorial describes my development setup base in Ubuntu server virtualizatio
 
 Download Oracle [VirtualBox](https://www.virtualbox.org/) and [Ubuntu Server](http://releases.ubuntu.com/). In this tutorial I will use Precise Pangolin, server version. 
 
-**Note:** If you decide to go for a newer version, take in account that may be harder to find a solution for upcoming problems. I recommend you to use LTS version.
+**Note:** If you decide to go for a newer version, take in account that may be harder to find a solution for upcoming problems. I recommend you to use LTS versions.
 
 ### Create a new VPS
 
-**TODO:** describe a VPS preparation.
+**TODO:**
+* describe how to create a new VPS in virtual box.
 
 Run Oracle VirtualBox. In Oracle VM VirtualBox Manager:
 
@@ -39,6 +40,7 @@ Run Oracle VirtualBox. In Oracle VM VirtualBox Manager:
 * In storage options, Locate the 'Storage Tree', expand the 'IDE Controller' and select 'Empty'.
 
 choose-a-virtual-cd-disk.png
+
 * In 'CD/DVD Drive', click in the disk item e select the 'Choose a virtual CD/DVD disk file ...'. Add the Ubuntu image you have downloaded.
 
 choose-a-virtual-dc-disk-file.png
@@ -58,11 +60,11 @@ The installation is straightforward. You can accept the majority of default valu
 
 ### Network Configuration
 
-For accessing Ubuntu with SSH and, at the same time, have access to internet we need to configure our VPS for to use a Bridge connection.
+For accessing Ubuntu with SSH and, at the same time, have access to internet we need to configure the VPS to use a Bridge connection.
 
 If the VPS is running, stop it and in 'Oracle VirtualBox Manager' select the new VPS entry and click in 'Settings' icon. Then select 'Network'. In 'Adapter 1' select 'Bridged Adapter' in 'Network Adapter'.
 
-In VPS console edit interfaces to define a static IP:
+In VPS console, edit interfaces to define a static IP:
 
 ```
 $ sudo vim /etc/network/interfaces
@@ -78,7 +80,7 @@ iface eth0 inet static
         gateway 192.168.1.1
 ```
 
-Address and gateway may be different in your netowork configuration. Save the file and reload:
+Address and gateway may be different in your netowork configuration (use 'ipconfig' console command to get your gateway). Save the file and reload:
 
 ```
 $ sudo ifdown eth0
@@ -87,20 +89,31 @@ $ sudo ifup eth0
 
 Ping a website to see if you can reach it. I recommend a reboot, sometimes after the first reboot you loose connection to the Internet.
 
-If working as expected you can connect through SSH which is much easier than using VirtualBox console. If you can't ping an website you may need adjustments in local DNS servers. Try to pint 8.8.8.8 and if you get e reply:
+If you can't ping a website you may need adjustments in local DNS servers. Try to ping google dns servers:
+
+
+```
+$ ping 8.8.8.8
+```
+
+If you get a reply you will need to add google dns servers to interfaces file. If you can't ping google dns server you may have a problem that is not in the scope of this documentation.
 
 ```
 $ sudo vim /etc/network/interfaces
 ```
 
-And add to the file:
+And add 'dns-nameservers' to the 'iface' configuration:
 
 ```
-nameserver 8.8.8.8
-nameserver 8.8.4.4
+iface eth0 inet static
+        address 192.168.1.3
+        netmask 255.255.255.0
+        gateway 192.168.1.1
+        dns-nameservers 8.8.8.8 8.8.4.4
 ```
 
-And try again to ping a website.
+Try again to ping a website. If working as expected you can connect through SSH, which is much easier than using VirtualBox console.
+
 
 ### Basic configuration
 
@@ -122,7 +135,7 @@ pt_PT@euro ISO-8859-15
 EOF
 ```
 
-Make the environment more confortable
+Make the environment more comfortable:
 
 ```
 $ cat<<"EOF">>~/.inputrc
@@ -158,26 +171,14 @@ $ sudo apt-get install build-essential openssl libreadline6 libreadline6-dev cur
 zlib1g zlib1g-dev libssl-dev libyaml-dev libsqlite3-0 libsqlite3-dev sqlite3 libxml2-dev \
 libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison libcurl4-openssl-dev
 $ curl -L get.rvm.io | bash -s stable
-$ echo '[[ -s "$HOME/.rvm/scripts/rvm" ]] && . "$HOME/.rvm/scripts/rvm" # Load RVM function' >> ~/.bash_profile
-$ source ~/.bash_profile`
-$ su -l rails
+$ source ~/.bash_profile
 $ rvm install ruby 1.9.3
 $ rvm --default use 1.9.3
 ```
 
-If you want to autoload the bashrc:
-
-```
-$ vim ~/.bash_profile
-```
-
-And add at the end of file:
-
-```
-source ~/.bashrc
-```
-
 ### Install passenger and nginx
+
+In some circumstances may be useful to use virtual hosts (for instance, if you don't want to start webrick or you want to easily use host file with your rails projects).
 
 Install passenger and accept ngnix installation in default path (/opt/nginx):
 
@@ -186,7 +187,7 @@ gem install passenger
 rvmsudo passenger-install-nginx-module
 ```
 
-Create init.d startup script for a Passenger install of nginx
+Create init.d scripts for controlling nginx state.
 
 ```
 sudo wget --no-check-certificate http://github.com/ascarter/nginx-ubuntu-rvm/raw/master/nginx -O /etc/init.d/nginx
@@ -201,16 +202,18 @@ $ sudo /etc/init.d/nginx start
 $ sudo /etc/init.d/nginx restart
 ```
 
+**TODO**: 
+
+* add virtual host configuration
+* add to %SystemRoot%\system32\drivers\etc\hosts
+
+
+
+
 ### Install mySql
 
-Install mysql server:
+Install mysql server with dev libs for rails compilation:
 
 ```
-$ sudo apt-get install mysql-server
-```
-
-We also need dev libs for rails compilation:
-
-```
-$ sudo apt-get install libncurses5-dev zlib1g-dev libmysqlclient15-dev
+$ sudo apt-get install mysql-server libncurses5-dev zlib1g-dev libmysqlclient15-dev
 ```
