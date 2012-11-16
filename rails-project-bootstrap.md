@@ -38,8 +38,6 @@ $ rails g rspec:install
 Open .rspec and add the following line:
 
 ```
-#.rspec
-
 --format documentation
 ```
 
