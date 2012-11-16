@@ -26,7 +26,7 @@ $ bundle install
 Create all databases
 
 ```
-bundleexecrakedb:create:all
+$ bundle exec rake db:create:all
 ```
 
 Initialise RSpec
