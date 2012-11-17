@@ -44,7 +44,7 @@ Open .rspec and add the following line:
 Opne config/application.rb and add:
 
 ```
-config.generatorsdo|g|
+config.generators do |g|
   g.test_framework :rspec,
     fixtures: true,
     view_specs: false,
@@ -54,5 +54,22 @@ config.generatorsdo|g|
     request_specs: true
   g.fixture_replacement :factory_girl, dir: "spec/factories"
 end
+```
+
+## Twitter bootstrap
+
+Add to GEMFILE:
 
 ```
+# twitter bootstrap
+gem "therubyracer"
+gem "less-rails" #Sprockets (what Rails 3.1 uses for its asset pipeline) supports LESS
+gem "twitter-bootstrap-rails"
+```
+
+Run bundle:
+
+```
+$ bundle install
+```
+
