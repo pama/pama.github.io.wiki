@@ -94,3 +94,21 @@ Open bootstrap_and_overrides.css and add:
 ```
 
 ## Simple forms
+
+Add to GEMFILE:
+
+```ruby
+gem 'simple_form'
+```
+
+And run bundle:
+
+```bash
+$ bundle install
+```
+
+Run the generator:
+
+```bash
+$ rails generate simple_form:install --bootstrap
+```
