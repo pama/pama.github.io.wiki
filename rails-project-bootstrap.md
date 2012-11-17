@@ -73,3 +73,15 @@ Run bundle:
 $ bundle install
 ```
 
+Install it:
+
+```
+$ rails g bootstrap:install
+```
+
+And generate a new layout:
+
+```
+$ rails g bootstrap:layout application fixed
+```
+
