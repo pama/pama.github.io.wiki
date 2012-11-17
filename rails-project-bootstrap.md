@@ -1,3 +1,5 @@
+In this document I describe my common rails basic setup.
+
 ## Unit tests
 
 In GEMFILE add:
@@ -84,4 +86,12 @@ And generate a new layout:
 ```
 $ rails g bootstrap:layout application fixed
 ```
+
+Open bootstrap_and_overrides.css and add:
+
+```
+.sidebar-nav { margin-top: 20px; }
+```
+
+## Simple forms
 
