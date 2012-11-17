@@ -4,7 +4,7 @@ In this document I describe my common rails basic setup.
 
 In GEMFILE add:
 
-```
+```ruby
 group :development, :test do 
   gem "rspec-rails", "~> 2.10.1" 
   gem "factory_girl_rails", "~> 3.2.0" 
@@ -21,31 +21,31 @@ end
 
 Run bundler
 
-```
+```bash
 $ bundle install
 ```
 
 Create all databases
 
-```
+```bash
 $ bundle exec rake db:create:all
 ```
 
 Initialise RSpec
 
-```
+```bash
 $ rails g rspec:install
 ```
 
 Open .rspec and add the following line:
 
-```
+```yaml
 --format documentation
 ```
 
 Opne config/application.rb and add:
 
-```
+```ruby
 config.generators do |g|
   g.test_framework :rspec,
     fixtures: true,
@@ -62,7 +62,7 @@ end
 
 Add to GEMFILE:
 
-```
+```ruby
 # twitter bootstrap
 gem "therubyracer"
 gem "less-rails" #Sprockets (what Rails 3.1 uses for its asset pipeline) supports LESS
@@ -71,27 +71,26 @@ gem "twitter-bootstrap-rails"
 
 Run bundle:
 
-```
+```bash
 $ bundle install
 ```
 
 Install it:
 
-```
+```bash
 $ rails g bootstrap:install
 ```
 
 And generate a new layout:
 
-```
+```bash
 $ rails g bootstrap:layout application fixed
 ```
 
 Open bootstrap_and_overrides.css and add:
 
-```
+```css
 .sidebar-nav { margin-top: 20px; }
 ```
 
 ## Simple forms
-
