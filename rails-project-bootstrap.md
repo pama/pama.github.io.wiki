@@ -1,4 +1,4 @@
-In this document I describe my common rails basic setup.
+In this document I describe my common setup for rails applications.
 
 ## Unit tests
 
