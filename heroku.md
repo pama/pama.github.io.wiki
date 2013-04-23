@@ -16,7 +16,7 @@ $ git push pama v1:master
 to compile assets:
 
 ```
-$ heroku run rake assets:precompile --app pama-jobspeaker
+$ heroku run rake assets:precompile --app <application name>
 ```
 
 ## Database
