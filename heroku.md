@@ -1,6 +1,6 @@
 Summary:
 
-* [Database](heroku#deploy)
+* [Deploy](heroku#deploy)
 * [Database](heroku#database)
 
 
