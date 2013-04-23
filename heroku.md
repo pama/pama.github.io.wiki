@@ -2,6 +2,7 @@ Summary:
 
 * [Deploy](heroku#deploy)
 * [Database](heroku#database)
+* [Environment](heroku#environment)
 * [Dump](heroku#dump-and-download-a-dump-file)
 
 
@@ -53,6 +54,20 @@ move the file to a public area, such as Public at dropbox
 
 ```
 $ heroku pgbackups:restore DATABASE 'https://dl.dropboxusercontent.com/u/10707952/latest.dump' --app <application name> --confirm <application name>
+```
+
+## Environment
+
+to get the current environment:
+
+```
+heroku config --app <application name>
+```
+
+to change the environment:
+
+```
+$ heroku config:add RACK_ENV=staging RAILS_ENV=staging --app <application name>
 ```
 
 ## Manage multiple heroku accounts:
