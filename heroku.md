@@ -1,6 +1,6 @@
 Summary:
 
-* [Database](#database)
+* [Database](heroku#database)
 
 
 
