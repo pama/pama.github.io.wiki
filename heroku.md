@@ -2,6 +2,7 @@ Summary:
 
 * [Deploy](heroku#deploy)
 * [Database](heroku#database)
+* [Dump](heroku#dump-and-download-a-dump-file)
 
 
 
