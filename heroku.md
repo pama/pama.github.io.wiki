@@ -40,6 +40,20 @@ or combine the last two with:
 $ heroku run rake db:setup --app <application name>
 ```
 
+## Dump and download a dump file
+
+```
+$ heroku pgbackups:capture
+$ heroku pgbackups list
+$ curl -o latest.dump `heroku pgbackups:url`
+```
+
+move the file to a public area, such as Public at dropbox
+
+```
+$ heroku pgbackups:restore DATABASE 'https://dl.dropboxusercontent.com/u/10707952/latest.dump' --app <application name> --confirm <application name>
+```
+
 ## Manage multiple heroku accounts:
 
 * https://github.com/ddollar/heroku-accounts
