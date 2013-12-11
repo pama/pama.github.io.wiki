@@ -21,11 +21,12 @@ This is a basic how to for test and dev environment, use this configuration in p
 * RVM installation
 * Install passenger and nginx
 * Install mySql
+* Install Postgresql
 
 
 ## Bootstrap
 
-Note: This document assumes that we are configuring a hetzner VPS with minimum Ubuntu 12.04 LTS 32 bit.
+Note: This document assumes that we are configuring VPS with Ubuntu 12.04 LTS.
 
 
 ### System update
@@ -288,3 +289,37 @@ We also need dev libs for rails compilation:
 ```
 $ sudo apt-get install libncurses5-dev zlib1g-dev libmysqlclient15-dev
 ```
+
+### Install Postgresql
+
+Install Postgresql server:
+
+```
+$ sudo apt-get install postgresql
+```
+
+We also need dev libs for rails compilation:
+
+```
+$ sudo apt-get install libpq-dev
+```
+
+Setup a postgresql password:
+
+```
+$ sudo -u postgres psql postgres
+```
+
+And type '\password postgres':
+
+```
+psql (9.1.11)
+Type "help" for help.
+
+postgres=# \password postgres
+Enter new password: 
+Enter it again: 
+postgres-# \quit
+```
+
+
