@@ -1,4 +1,6 @@
-**Note:** This is a basic how to for test and dev environment, use this configuration in production as your own risk.
+````
+This is a basic how to for test and dev environment, use this configuration in production at your own risk.
+```
 
 ## Sources
 
