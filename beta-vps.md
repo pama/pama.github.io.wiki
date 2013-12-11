@@ -322,4 +322,14 @@ Enter it again:
 postgres-# \quit
 ```
 
+Edit
 
+```
+$ sudo vim /etc/postgresql/9.1/main/postgresql.conf
+```
+
+And uncomment the following line:
+
+```
+# listen_addresses = 'localhost'
+```
