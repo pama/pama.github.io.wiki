@@ -1,7 +1,5 @@
 **NOTE:** This document is a working draft.
 
-Ruby Windows community does an outstanding work to provide better tools for Windows users. However, in my personal experience sooner or later you will find yourself struggling with gems that don't work as expected. Moreover, ruby performance is an evident issue in Windows.
-
 This tutorial describes my Microsoft Windows development setup through Ubuntu server virtualization.
 
 ## Document content
