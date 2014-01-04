@@ -50,7 +50,7 @@ choose-a-virtual-dc-disk-file.png
 
 ### Ubuntu installation
 
-The installation is straightforward. You can accept the majority of default values but you need to install OpenSSH Server. You will have that option in installation wizard.
+The installation is straightforward. You can accept the majority of default values but you need to install OpenSSH Server.
 
 ### Network Configuration
 
