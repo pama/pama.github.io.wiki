@@ -21,9 +21,9 @@ This tutorial describes my Microsoft Windows development setup through Ubuntu se
 
 ### Installation preparation
 
-Download Oracle [VirtualBox](https://www.virtualbox.org/) and [Ubuntu Server](http://releases.ubuntu.com/). In this tutorial I will use Precise Pangolin, server version. 
+Download Oracle [VirtualBox](https://www.virtualbox.org/) and [Ubuntu Server](http://releases.ubuntu.com/). I'm using Precise Pangolin, server version. 
 
-**Note:** Avoid newer server versions as may be harder to find a solution for upcoming problems. I recommend you to use LTS versions.
+**Note:** Avoid newer server versions as may be harder to find a solution for upcoming problems. Prefer LTS versions.
 
 ### Create a new VPS
 
