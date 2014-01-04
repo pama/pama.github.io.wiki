@@ -58,7 +58,7 @@ The installation is straightforward. You can accept the majority of default valu
 
 ### Network Configuration
 
-For accessing Ubuntu with SSH and, at the same time, have access to internet we need to configure the VPS to use a Bridge connection.
+For accessing Ubuntu with SSH and, at the same time, have access to the Internet we need to configure our VPS to use a Bridge connection.
 
 If the VPS is running, stop it and in 'Oracle VirtualBox Manager' select the new VPS entry and click in 'Settings' icon. Then select 'Network'. In 'Adapter 1' select 'Bridged Adapter' in 'Network Adapter'.
 
