@@ -11,7 +11,7 @@ This tutorial describes my Microsoft Windows development setup through Ubuntu se
    * Network configuration
 *  Create rails environment
    * Add static IP
-   * Basic configuration    
+   * Basic VPS configuration    
        * Make the environment more comfortable.
    * RVM installation
    * Install passenger and nginx
@@ -21,7 +21,7 @@ This tutorial describes my Microsoft Windows development setup through Ubuntu se
 
 ### Installation preparation
 
-Download Oracle [VirtualBox](https://www.virtualbox.org/) and [Ubuntu Server](http://releases.ubuntu.com/). I'm using Precise Pangolin, server version. 
+Download Oracle [VirtualBox](https://www.virtualbox.org/) and [Ubuntu Server](http://releases.ubuntu.com/). I'm using Precise Pangolin, a LTS server version. 
 
 **Note:** Avoid newer server versions as may be harder to find a solution for upcoming problems. Prefer LTS versions.
 
@@ -32,35 +32,29 @@ Download Oracle [VirtualBox](https://www.virtualbox.org/) and [Ubuntu Server](ht
 
 Run Oracle VirtualBox. In Oracle VM VirtualBox Manager:
 
-* Click in the ubuntu-server virtual machine.
-* Click in the settings icon (toolbar).
-* In the settings dialog, select 'Storage'.
-* In storage options, Locate the 'Storage Tree', expand the 'IDE Controller' and select 'Empty'.
+* Click on the ubuntu-server virtual machine.
+* Click on the settings icon (toolbar).
+* On the settings dialog, select 'Storage'.
+* On storage options, locate 'Storage Tree' option, expand the 'IDE Controller' option and select 'Empty'.
 
-choose-a-virtual-cd-disk.png
+TODO: add image here (choose-a-virtual-cd-disk.png)
 
-* In 'CD/DVD Drive', click in the disk item e select the 'Choose a virtual CD/DVD disk file ...'. Add the Ubuntu image you have downloaded.
+* On 'CD/DVD Drive', click on the disk item and select 'Choose a virtual CD/DVD disk file ...'. Add the Ubuntu image you have downloaded.
 
-choose-a-virtual-dc-disk-file.png
+TODO: add image here (choose-a-virtual-dc-disk-file.png)
 
-* Click in ok.
-* In 'Oracle VirtualBox Manager' select the new VPS entry and press start to launch the virtual machine and start the operational system installation.
+* Click on ok.
+* On 'Oracle VirtualBox Manager' select the new VPS entry, click on start to launch the virtual machine. The setup process will start.
 
 ### Ubuntu installation
 
-The installation is straightforward. You can accept the majority of default values but you need to install OpenSSH Server.
-
-### Network Configuration
-
-
-
-## Create rails environment
+The installation is straightforward. You can accept the majority of default values. Make sure you install OpenSSH Server.
 
 ### Network Configuration
 
 For accessing Ubuntu with SSH and, at the same time, have access to the Internet we need to configure our VPS to use a Bridge connection.
 
-If the VPS is running, stop it and in 'Oracle VirtualBox Manager' select the new VPS entry and click in 'Settings' icon. Then select 'Network'. In 'Adapter 1' select 'Bridged Adapter' in 'Network Adapter'.
+If the VPS is running, stop it and on 'Oracle VirtualBox Manager' select the new VPS entry. Click on 'Settings' icon. Select 'Network'. On 'Adapter 1' select 'Bridged Adapter' on 'Network Adapter'.
 
 In VPS console, edit interfaces to define a static IP:
 
@@ -78,7 +72,7 @@ iface eth0 inet static
         gateway 192.168.1.1
 ```
 
-Address and gateway may be different in your netowork configuration (use 'ipconfig' console command to get your gateway). Save the file and reload:
+Address and gateway may be different in your netowork configuration (use 'ipconfig' console command to get your gateway). Save the file (esc :x) and reload:
 
 ```
 $ sudo ifdown eth0
@@ -89,17 +83,15 @@ Ping a website to see if you can reach it. I recommend a reboot, sometimes after
 
 If you can't ping a website you may need adjustments in local DNS servers. Try to ping google dns servers:
 
-
 ```
 $ ping 8.8.8.8
 ```
 
-If you get a reply you will need to add google dns servers to interfaces file. If you can't ping google dns server you may have a problem that is not in the scope of this documentation.
+If you get a reply you will need to add google dns servers to interfaces file. If you can't ping google dns server you may have a problem that isn't in the scope of this documentation.
 
 ```
 $ sudo vim /etc/network/interfaces
 ```
-
 And add 'dns-nameservers' to the 'iface' configuration:
 
 ```
@@ -110,12 +102,11 @@ iface eth0 inet static
         dns-nameservers 8.8.8.8 8.8.4.4
 ```
 
-Try again to ping a website. If working as expected you can connect through SSH, which is much easier than using VirtualBox console.
+Try again to ping a website. If is working as expected you can connect through SSH, which is much easier than using VirtualBox console.
 
+### Basic VPS configuration
 
-### Basic configuration
-
-Update ubuntu
+Update ubuntu:
 
 ```
 $ sudo apt-get update
@@ -168,15 +159,15 @@ We will install RVM as a user in rails account:
 $ sudo apt-get install build-essential openssl libreadline6 libreadline6-dev curl git-core \
 zlib1g zlib1g-dev libssl-dev libyaml-dev libsqlite3-0 libsqlite3-dev sqlite3 libxml2-dev \
 libxslt-dev autoconf libc6-dev ncurses-dev automake libtool bison libcurl4-openssl-dev
-$ curl -L get.rvm.io | bash -s stable
+$ \curl -sSL https://get.rvm.io | bash
 $ source ~/.bash_profile
-$ rvm install ruby 1.9.3
-$ rvm --default use 1.9.3
+$ rvm install ruby 2.0.0
+$ rvm --default use 2.0.0
 ```
 
 ### Install passenger and nginx
 
-In some circumstances may be useful to use virtual hosts (for instance, if you don't want to start webrick or you want to easily use host file with your rails projects).
+In some circumstances it may be useful to use virtual hosts (for instance, if you don't want to start webrick or you want to easily use host file with your rails projects).
 
 Install passenger and accept ngnix installation in default path (/opt/nginx):
 
