@@ -45,14 +45,14 @@ $ heroku run rake db:setup --app <application name>
 ## Dump and download a dump file
 
 ```
-$ heroku pgbackups:capture
-$ curl -o latest.dump `heroku pgbackups:url`
+$ heroku pgbackups:capture --app <application name>
+$ curl -o latest.dump `heroku pgbackups:url --app <application name>`
 ```
 
 To see the backup list
 
 ```
-$ heroku pgbackups
+$ heroku pgbackups --app <application name>
 ```
 
 move the file to a public area, such as Public at dropbox
