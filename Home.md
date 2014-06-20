@@ -11,4 +11,5 @@ Welcome to Paulo's wiki!
 
 ### Administration
 * [Basic Brightbox setup](wiki/Basic-Brightbox-setup)
+* [Basic VPS setup](wiki/Basic-VPS-setup)
 * [heroku](wiki/heroku)
