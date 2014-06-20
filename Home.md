@@ -9,4 +9,6 @@ Welcome to Paulo's wiki!
 * [How To](wiki/ruby-how-to)
 * [Documents](wiki/ruby-documents)
 
+### Administration
+* [Basic Brightbox setup](wiki/Basic-Brightbox-setup)
 * [heroku](wiki/heroku)
