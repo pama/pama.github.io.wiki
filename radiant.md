@@ -1,3 +1,0 @@
-# Radiant CMS
-
-[[New Extention]] 
