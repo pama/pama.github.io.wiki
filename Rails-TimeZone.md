@@ -1,3 +1,4 @@
 ## **References**
 
+* http://danilenko.org/2012/7/6/rails_timezones/ 
 * http://www.elabs.se/blog/36-working-with-time-zones-in-ruby-on-rails
