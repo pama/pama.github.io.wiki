@@ -1,6 +1,11 @@
-Welcome to the pama.github.com wiki!
+Welcome to Paulo's wiki!
 
-Ruby
+### Rails
+* [New Project](wiki/Rails-new-project)
+* [Time Zones](wiki/Rails-TimeZone)
+
+
+### Ruby
 * [How To](wiki/ruby-how-to)
 * [Documents](wiki/ruby-documents)
 
