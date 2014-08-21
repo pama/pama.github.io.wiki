@@ -1,6 +1,7 @@
 Welcome to Paulo's wiki!
 
 ### Rails
+* [Interesting gems](wiki/Interesting-gems)
 * [New Project](wiki/Rails-new-project)
 * [Time Zones](wiki/Rails-TimeZone)
 
