@@ -3,12 +3,10 @@
   * [[Documents|ruby-documents]]
 * Ruby on Rails
   * [[Documents|rails-documents]]
-  * Tests
-    * [[Documents|rails-test-documents]]
-    * Rspec
-      * [[Config|rspec-config]]
-    
   * [[Gems|rails-gems]]
+* Tests
+  * [[Documents|rails-test-documents]]
+  * [[RSpec Config|rspec-config]]
 * VPS & Deploy
   * [[Brightbox|Basic-Brightbox-setup]]
   * [[Heroku|heroku]]
