@@ -8,6 +8,8 @@ I recommend you to read the documentation before following this receipt as the c
 ## Index
 
 * [Setup](Ruby-and-Rails-setup-on-OSX#setup)
+* [Install Ruby](Ruby-and-Rails-setup-on-OSX#Install-Ruby)
+* [Install Rails](Ruby-and-Rails-setup-on-OSX#Install-Rails)
 
 
 ## Setup
@@ -68,3 +70,7 @@ $ echo rubygems-bundler >> ~/.rbenv/default-gems
 ```console
 $ mkdir ~/.rbenv
 ```
+
+## Install Ruby
+
+## Install Install Rails
