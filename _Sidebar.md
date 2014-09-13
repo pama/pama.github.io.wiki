@@ -3,6 +3,7 @@
   * [[Documents|ruby-documents]]
 * Ruby on Rails
   * [[Documents|rails-documents]]
+  * [[Gems|rails-gems]]
 * VPS & Deploy
   * [[Brightbox|Basic-Brightbox-setup]]
   * [[Heroku|heroku]]
