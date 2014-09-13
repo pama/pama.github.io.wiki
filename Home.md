@@ -6,4 +6,4 @@ In this wiki you will find resources about:
 * Ruby on Rails web framework
 * Code tests
 
-You can access to its contents through wiki sidebar.
+You may access to its contents through wiki sidebar.
