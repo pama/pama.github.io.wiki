@@ -10,6 +10,7 @@ I recommend you to read the documentation before following this receipt as the c
 * [Setup](Ruby-and-Rails-setup-on-OSX#setup)
 * [Install Ruby](Ruby-and-Rails-setup-on-OSX#install-ruby)
 * [Install Rails](Ruby-and-Rails-setup-on-OSX#install-rails)
+* [References](Ruby-and-Rails-setup-on-OSX#references)
 
 
 ## Setup
@@ -116,3 +117,8 @@ $ mkdir ~/.rbenv
 ```
 
 ## Install Rails
+
+## References
+
+* [Rails OS X Developer Guide: Installing an rbenv-based Rails stack on Mavericks and Mountain Lion](http://blog.55minutes.com/2013/09/rails-os-x-install-guide/)
+* [rbenv: A Simple, New Ruby Version Management Tool](http://www.rubyinside.com/rbenv-a-simple-new-ruby-version-management-tool-5302.html)
