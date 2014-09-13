@@ -4,6 +4,7 @@
 * Ruby on Rails
   * [[Documents|rails-documents]]
   * [[Gems|rails-gems]]
+  * [[Learning|rails-learning-resources]]
 * Tests
   * [[Documents|rails-test-documents]]
   * [[RSpec Config|rspec-config]]
