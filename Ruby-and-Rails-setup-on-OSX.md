@@ -7,7 +7,7 @@ I recommend you to read the documentation before following this receipt as the c
 
 ## Index
 
-* [Setup](.#Setup)
+* [Setup](#Setup)
 
 
 ## Setup
