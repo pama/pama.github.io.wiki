@@ -58,19 +58,6 @@ You should look at caveats. Because I prefer to use ~/.rbenv I ignore RBENV_ROOT
 if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
 ```
 
-And finally, add bundler and rubygems-bundler to all versions of Ruby that you might install with rbenv:
-
-```console
-$ echo bundler >> ~/.rbenv/default-gems
-$ echo rubygems-bundler >> ~/.rbenv/default-gems
-```
-
-**Note**: When installing rbenv through brew, you may need to create ~/.rbenv before applying the previous command:
-
-```console
-$ mkdir ~/.rbenv
-```
-
 Close your terminal and reopen it.
 
 ## Install Ruby
@@ -97,16 +84,35 @@ Test it:
 $ ruby -v
 ```
 
+If you don't want to install rdoc and/or ri when installing gems:
+
+```console
+$ echo gem: --no-document >> ~/.gemrc
+```
+
+Install bundler and rubygems-bundler:
+
+```console
+$ gem install bundler rubygems-bundler
+```
+
 And enable rubygems-bundler so that you never have to use `$ bundle exec ...`:
 
 ```console
 $ gem regenerate_binstubs
 ```
 
-If you don't want to install rdoc and/or ri when installing gems:
+And finally, add bundler and rubygems-bundler to all versions of Ruby that you might install with rbenv:
 
 ```console
-$ echo gem: --no-document >> ~/.gemrc
+$ echo bundler >> ~/.rbenv/default-gems
+$ echo rubygems-bundler >> ~/.rbenv/default-gems
+```
+
+**Note**: When installing rbenv through brew, you may need to create ~/.rbenv before applying the previous command:
+
+```console
+$ mkdir ~/.rbenv
 ```
 
 ## Install Rails
