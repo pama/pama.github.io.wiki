@@ -3,7 +3,7 @@ My basic setup is based on:
 * [Homebrew](http://brew.sh)
 * [rbenv](https://github.com/sstephenson/rbenv)
 
-I recommend you to read the documentation before following this receipt as the current procedure may change or your particular scenario may require small adjustments.
+I recommend you to read the documentation before following this receipt as the current procedure may change or your particular scenario may require adjustments.
 
 ## Setup
 
@@ -39,6 +39,27 @@ $ brew install apple-gcc42 autoconf pkg-config git
 
 ### Install rbenv
 
+Rbenv can be installed cloning its repository to ~/.rbenv hidden directory. I prefer to use brew:
 
+```console
+$ brew install rbenv ruby-build
+```
 
+You should look at caveats. Because I prefer to use ~/.rbenv I ignore RBENV_ROOT setup. To enable shims and autocompletion, open bash_profile and add:
 
+```
+if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
+```
+
+And finally, add bundler and rubygems-bundler to all versions of Ruby that you might install with rbenv:
+
+```console
+$ echo bundler >> ~/.rbenv/default-gems
+$ echo rubygems-bundler >> ~/.rbenv/default-gems
+```
+
+**Note**: When installing rbenv through brew, you may need to create ~/.rbenv before applying the previous command:
+
+```console
+$ mkdir ~/.rbenv
+```
