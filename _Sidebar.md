@@ -2,8 +2,8 @@
 * Ruby
   * [[Documents|ruby-documents]]
 * Ruby on Rails
+  * [[Documents|rails-documents]]  
   * [[Setup Osx environment|ruby-and-rails-setup-on-osx]]
-  * [[Documents|rails-documents]]
   * [[Gems|rails-gems]]
   * [[Learning|rails-learning-resources]]
 * Tests
