@@ -1,6 +1,6 @@
-````
-This is a basic how to for test and dev environment, use this configuration in production at your own risk.
-```
+
+`This is a basic how to for test and dev environments, use this configuration in production at your own risk.`
+
 
 ## Sources
 
@@ -26,7 +26,7 @@ This is a basic how to for test and dev environment, use this configuration in p
 
 ## Bootstrap
 
-Note: This document assumes that we are configuring VPS with Ubuntu 12.04 LTS.
+Note: Tested with Ubuntu 12.04 LTS.
 
 
 ### System update
