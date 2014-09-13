@@ -5,6 +5,11 @@ My basic setup is based on:
 
 I recommend you to read the documentation before following this receipt as the current procedure may change or your particular scenario may require adjustments.
 
+## Index
+
+* [Setup](.#Setup)
+
+
 ## Setup
 
 ### Install Apple command-line tools
