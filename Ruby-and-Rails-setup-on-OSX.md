@@ -73,4 +73,38 @@ $ mkdir ~/.rbenv
 
 ## Install Ruby
 
-## Install Install Rails
+```console
+$ rbenv install 2.1.2
+```
+
+Because you have installed a new ruby version you need to run rehash command:
+
+```console
+$ rbenv rehash
+```
+
+If you want to make this version as a default:
+
+```console
+$ rbenv global 2.1.2
+```
+
+Test it:
+
+```console
+$ ruby -v
+```
+
+And enable rubygems-bundler so that you never have to use `$ bundle exec ...`:
+
+```console
+$ gem regenerate_binstubs
+```
+
+If you don't want to install rdoc and/or ri when installing gems:
+
+```console
+$ echo gem: --no-document >> ~/.gemrc
+```
+
+## Install Rails
