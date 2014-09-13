@@ -71,6 +71,8 @@ $ echo rubygems-bundler >> ~/.rbenv/default-gems
 $ mkdir ~/.rbenv
 ```
 
+Close your terminal and reopen it.
+
 ## Install Ruby
 
 ```console
