@@ -2,6 +2,7 @@
 * Ruby
   * [[Documents|ruby-documents]]
 * Ruby on Rails
+  * [[Setup Osx environment|rails-setup-osx]]
   * [[Documents|rails-documents]]
   * [[Gems|rails-gems]]
   * [[Learning|rails-learning-resources]]
