@@ -8,8 +8,8 @@ I recommend you to read the documentation before following this receipt as the c
 ## Index
 
 * [Setup](Ruby-and-Rails-setup-on-OSX#setup)
-* [Install Ruby](Ruby-and-Rails-setup-on-OSX#Install-Ruby)
-* [Install Rails](Ruby-and-Rails-setup-on-OSX#Install-Rails)
+* [Install Ruby](Ruby-and-Rails-setup-on-OSX#install-ruby)
+* [Install Rails](Ruby-and-Rails-setup-on-OSX#install-rails)
 
 
 ## Setup
