@@ -118,6 +118,11 @@ $ mkdir ~/.rbenv
 
 ## Install Rails
 
+```console
+$ gem install rails --no-document
+$ rbenv rehash
+```
+
 ## References
 
 * [Rails OS X Developer Guide: Installing an rbenv-based Rails stack on Mavericks and Mountain Lion](http://blog.55minutes.com/2013/09/rails-os-x-install-guide/)
