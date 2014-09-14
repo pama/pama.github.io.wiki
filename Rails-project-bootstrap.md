@@ -1,10 +1,10 @@
 ## Index
 
-* [Prerequisites](rails-project-bootstrap/#prerequisites)
-* [Create a new Rails project](rails-project-bootstrap/#create-a-new-rails-project)
-* [Add RSpec](rails-project-bootstrap/#rspec)
-* [Add Boostrap](rails-project-bootstrap/#add-bootstrap)
-* [Add form](rails-project-bootstrap/#add-form)
+* [Prerequisites](rails-project-bootstrap#prerequisites)
+* [Create a new Rails project](rails-project-bootstrap#create-a-new-rails-project)
+* [Add RSpec](rails-project-bootstrap#rspec)
+* [Add Boostrap](rails-project-bootstrap#add-bootstrap)
+* [Add form](rails-project-bootstrap#add-form)
 
 
 ## Prerequisites
@@ -114,4 +114,3 @@ $ bundle exec spec
 
 ## Add Boostrap
 ## Add form
-
