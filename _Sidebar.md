@@ -6,6 +6,7 @@
   * [[Setup Osx environment|ruby-and-rails-setup-on-osx]]
   * [[Gems|rails-gems]]
   * [[Learning|rails-learning-resources]]
+  * [[Project Bootstrap|rails-project-bootstrap]]
 * Tests
   * [[Documents|rails-test-documents]]
   * [[RSpec Config|rspec-config]]
