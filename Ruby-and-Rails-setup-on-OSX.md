@@ -17,11 +17,15 @@ I recommend you to read the documentation before following this receipt as the c
 
 ### Install Apple command-line tools
 
-Install Apple command-line tools from [Mac App Store](https://itunes.apple.com/us/app/xcode/id497799835?mt=12). Don't forget to launch Xcode to complete the installation.
+Install Apple command-line tools from [Mac App Store](https://itunes.apple.com/us/app/xcode/id497799835?mt=12). Don't forget to launch Xcode to complete the installation. Open the terminal and type:
+
+```console
+$ xcode-select --install
+```
 
 ### Install Homebrew
 
-Open the terminal and type:
+To install Howebrew type:
 
 ```console
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
