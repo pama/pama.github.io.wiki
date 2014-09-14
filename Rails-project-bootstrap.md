@@ -1,7 +1,7 @@
 ## Index
 
 * [Prerequisites](rails-project-bootstrap/#prerequisites)
-* [Create rails project](rails-project-bootstrap/#create-rails-project)
+* [Create a new Rails project](rails-project-bootstrap/#create-a-new-rails-project)
 * [Add RSpec](rails-project-bootstrap/#rspec)
 * [Add Boostrap](rails-project-bootstrap/#add-bootstrap)
 * [Add form](rails-project-bootstrap/#add-form)
@@ -9,9 +9,9 @@
 
 ## Prerequisites
 
-[Ruby and Rails setup on OSX](Ruby-and-Rails-setup-on-OSX)
+* [Ruby and Rails setup on OSX](Ruby-and-Rails-setup-on-OSX)
 
-## Create rails project
+## Create a new Rails project
 
 To create a new rails project without minitest:
 
