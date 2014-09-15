@@ -135,21 +135,7 @@ You also need to replace `application.html.erb` with haml version:
 $ git mv app/views/layouts/application.html.erb app/views/layouts/application.html.haml 
 ```
 
-Open the file and replace its content with:
-
-```haml
-!!!
-%html
-  %head
-    %title ChessPt
-    = stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track' => true
-    = javascript_include_tag 'application', 'data-turbolinks-track' => true
-    = csrf_meta_tags
-  %body
-    = yield
-```
-
-You can use a Haml to Html converter like [html2haml](http://html2haml.heroku.com).
+Open the file and replace its content with a Haml version, you can use a Haml to Html converter like [html2haml](http://html2haml.heroku.com).
 
 **NOTE**: instead using `--no-helper --no-assets --no-controller-specs --no-view-specs`, you can do it permanently in `config/application.rb` like:
 
