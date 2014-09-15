@@ -28,6 +28,10 @@ Read a chapter everyday.
 * [Practices of an Agile Developer](http://pragprog.com/book/pad/practices-of-an-agile-developer)
 * [The Pragmatic Programmer](http://pragprog.com/book/tpp/the-pragmatic-programmer)
 
+## Git
+
+* [A Note About Git Commit Messages](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html)
+
 ## Reference books
 
 ### Javascript
