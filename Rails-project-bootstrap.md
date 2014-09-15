@@ -6,7 +6,7 @@
 * [Add Haml](Rails-project-bootstrap#haml)
 * [Add Boostrap](Rails-project-bootstrap#add-bootstrap)
 * [Add form](Rails-project-bootstrap#add-form)
-* [Heoroku basic config](Rails-project-bootstrap#heroku-basic-config)
+* [Heroku basic config](Rails-project-bootstrap#heroku-basic-config)
 
 
 ## Prerequisites
@@ -192,6 +192,6 @@ And run bundle install. Afterwards, open `application.css.scss` and add:
 @import 'rails_bootstrap_forms';
 ```
 
-## Heoroku basic config
+## Heroku basic config
 
 TODO
