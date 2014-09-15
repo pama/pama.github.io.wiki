@@ -132,7 +132,7 @@ $ rails g controller dashboard index --no-helper --no-assets --no-controller-spe
 You also need to replace `application.html.erb` with haml version:
 
 ```console
-$ mv app/views/layouts/application.html.erb app/views/layouts/application.html.haml 
+$ git mv app/views/layouts/application.html.erb app/views/layouts/application.html.haml 
 ```
 
 Open the file and replace its content with:
