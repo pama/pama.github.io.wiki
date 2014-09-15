@@ -169,10 +169,12 @@ Create a new `app/assets/stylesheets/application.css.scss` file. Open it and add
 @import 'bootstrap';
 ```
 
-Open `app/assets/javascripts/application.j` and add (after requiring query):
+Open `app/assets/javascripts/application.js` and add (after requiring query):
 
 ```
-//= require bootstrap-sprockets:
+//= require bootstrap-sprockets
 ```
+
+Run the dev server, open the website in the browser and inspect the Html with 'view source' option.
 
 ## Add form
