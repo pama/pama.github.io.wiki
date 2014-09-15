@@ -6,6 +6,7 @@
 * [Add Haml](Rails-project-bootstrap#haml)
 * [Add Boostrap](Rails-project-bootstrap#add-bootstrap)
 * [Add form](Rails-project-bootstrap#add-form)
+* [Heoroku basic config](Rails-project-bootstrap#heroku-basic-config)
 
 
 ## Prerequisites
@@ -178,3 +179,20 @@ Open `app/assets/javascripts/application.js` and add (after requiring query):
 Run the dev server, open the website in the browser and inspect the Html with 'view source' option.
 
 ## Add form
+
+Open Gemfile and add:
+
+```
+gem 'bootstrap_form', '~> 2.1.1'
+`
+``
+
+And run bundle install. Afterwards, open `application.css.scss` and add:
+
+```scss
+@import 'rails_bootstrap_forms';
+```
+
+## Heoroku basic config
+
+TODO
