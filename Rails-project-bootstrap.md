@@ -184,8 +184,7 @@ Open Gemfile and add:
 
 ```
 gem 'bootstrap_form', '~> 2.1.1'
-`
-``
+```
 
 And run bundle install. Afterwards, open `application.css.scss` and add:
 
