@@ -159,8 +159,8 @@ gem 'autoprefixer-rails'
 Run bundle install and remove `app/assets/stylesheets/application.css`:
 
 ```console
-  $ bundle install
-  $ rm app/assets/stylesheets/application.css
+$ bundle install
+$ rm app/assets/stylesheets/application.css
 ```
 
 Create a new `app/assets/stylesheets/application.css.scss` file. Open it and add:
