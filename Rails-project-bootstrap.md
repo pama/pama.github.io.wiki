@@ -48,7 +48,7 @@ $ git add .
 $ git commit -m "Initial commit."
 ```
 
-**Note**: From now on I will omit git commits, but you should do it often. For more information read 'A Note About Git Commit Messages' in Git section at [Rails Learning Resources](Rails-Learning-Resources)
+**Note**: From now on I will omit git commits, but you should do it often. For more information read Git section at [Rails Learning Resources](Rails-Learning-Resources)
 
 ## Add RSpec
 
