@@ -3,6 +3,7 @@
 * [Prerequisites](Rails-project-bootstrap#prerequisites)
 * [Create a new Rails project](Rails-project-bootstrap#create-a-new-rails-project)
 * [Add RSpec](Rails-project-bootstrap#rspec)
+* [Add Haml](Rails-project-bootstrap#haml)
 * [Add Boostrap](Rails-project-bootstrap#add-bootstrap)
 * [Add form](Rails-project-bootstrap#add-form)
 
@@ -47,6 +48,8 @@ $ git add .
 $ git commit -m "Initial commit."
 ```
 
+**Note**: From now on I will omit git commits, but you should do it often. For more information read 'A Note About Git Commit Messages' in Git section at [Rails Learning Resources](Rails-Learning-Resources)
+
 ## Add RSpec
 
 Edit Gemfile and add:
@@ -85,7 +88,7 @@ Open .rspec and add:
 --format documentation
 ```
 
-Open config/application.rb and add:
+Open `config/application.rb` and add:
 
 ```ruby
 config.generators do|g|
@@ -112,5 +115,79 @@ And test RSpec:
 $ bundle exec spec
 ```
 
+## Haml
+
+Open Gemfile and add:
+
+```
+gem 'haml-rails', '~> 0.5.3'
+```
+
+And run bundle install. At this time I usually create a dashboard controller:
+
+```console
+$ rails g controller dashboard index --no-helper --no-assets --no-controller-specs --no-view-specs
+```
+
+You also need to replace `application.html.erb` with haml version:
+
+```console
+$ mv app/views/layouts/application.html.erb app/views/layouts/application.html.haml 
+```
+
+Open the file and replace its content with:
+
+```haml
+!!!
+%html
+  %head
+    %title ChessPt
+    = stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track' => true
+    = javascript_include_tag 'application', 'data-turbolinks-track' => true
+    = csrf_meta_tags
+  %body
+    = yield
+```
+
+You can use a Haml to Html converter like [html2haml](http://html2haml.heroku.com).
+
+**NOTE**: instead using `--no-helper --no-assets --no-controller-specs --no-view-specs`, you can do it permanently in `config/application.rb` like:
+
+```ruby
+config.generators.stylesheets = false
+config.generators.javascripts = false
+config.generators.helper = false
+# ...
+```
+ 
 ## Add Boostrap
+
+Open your Gemfile and add:
+
+```
+gem 'bootstrap-sass', '~> 3.2.0'
+gem 'sass-rails', '>= 3.2'
+gem 'autoprefixer-rails'
+```
+
+Run bundle install and remove `app/assets/stylesheets/application.css`:
+
+```console
+  $ bundle install
+  $ rm app/assets/stylesheets/application.css
+```
+
+Create a new `app/assets/stylesheets/application.css.scss` file. Open it and add:
+
+```scss
+@import 'bootstrap-sprockets';
+@import 'bootstrap';
+```
+
+Open `app/assets/javascripts/application.j` and add (after requiring query):
+
+```
+//= require bootstrap-sprockets:
+```
+
 ## Add form
