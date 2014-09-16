@@ -56,12 +56,12 @@ $ git commit -m "Initial commit."
 Edit Gemfile and add:
 
 ```gemfile
-group:development,:test do
+group :development, :test do
   gem 'rspec-rails', '~> 3.1.0'
   gem 'factory_girl_rails', '~> 4.4.1'
 end
 
-group:test do
+group :test do
   gem "faker", "~> 1.4.3"
   gem "capybara", "~> 2.4.1"
   gem "database_cleaner", "~> 1.3.0"
