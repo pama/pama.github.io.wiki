@@ -49,7 +49,7 @@ $ git add .
 $ git commit -m "Initial commit."
 ```
 
-**Note**: From now on I will omit git commits, but you should do it often. For more information read Git section at [Rails Learning Resources](Rails-Learning-Resources)
+**Note**: From now on I will omit git commits, but you should do it often. For more information read Git section at [Rails Learning Resources](Rails-Learning-Resources).
 
 ## Add RSpec
 
@@ -70,7 +70,7 @@ group :test do
 end
 ```
 
-And run bundle install:
+Run bundle install:
 
 ```console
 $ bundle install
