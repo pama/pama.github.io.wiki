@@ -1,9 +1,9 @@
-My basic setup is based on:
+My basic setup is based in:
 
 * [Homebrew](http://brew.sh)
 * [rbenv](https://github.com/sstephenson/rbenv)
 
-I recommend you to read the documentation before following this receipt as the current procedure may change or your particular scenario may require adjustments.
+I recommend you to read Hmebrew and rbenv documentation as this How To may be outdated.
 
 ## Index
 
@@ -37,7 +37,9 @@ And verify the installation (you should see a message like 'Your system is ready
 $ brew doctor
 ```
 
-In case you want to replace the Mac built-ins tools, add homebrew/dupe:
+#### Replace the Mac built-ins tools
+
+I usually skip this section, but in case you want to replace the Mac built-ins tools, add homebrew/dupe:
 
 ```console
 $ brew tap homebrew/dupes
@@ -71,7 +73,7 @@ Close your terminal and reopen it.
 $ rbenv install 2.1.2
 ```
 
-Because you have installed a new ruby version you need to run rehash command:
+After installing a new ruby version you should run rehash command:
 
 ```console
 $ rbenv rehash
@@ -123,7 +125,7 @@ $ mkdir ~/.rbenv
 ## Install Rails
 
 ```console
-$ gem install rails --no-document
+$ gem install rails
 $ rbenv rehash
 ```
 
