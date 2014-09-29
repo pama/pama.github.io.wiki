@@ -2,7 +2,7 @@
 
 Beginner books:
 
-* [Learn to Program](http://pine.fm/LearnToProgram/)
+* [Learn to Program](http://pine.fm/LearnToProgram/) - 1st edition is available online for free
 * [Eloquent Ruby](http://www.amazon.com/Eloquent-Ruby-Addison-Wesley-Professional-Series/dp/0321584104)
 
 Other books:
