@@ -113,7 +113,7 @@ $ rake db:test:clone
 And test RSpec:
 
 ```console
-$ bundle exec spec
+$ bundle exec rspec
 ```
 
 ## Haml
