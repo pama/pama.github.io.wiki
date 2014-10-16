@@ -1,15 +1,15 @@
 My basic setup is based in:
 
 * [Homebrew](http://brew.sh)
-* [rbenv](https://github.com/sstephenson/rbenv)
+* [rbenv](https://github.com/sstephenson/rbenv) or [RVM](http://rvm.io/)
 
 I recommend you to read Hmebrew and rbenv documentation as this How To may be outdated.
 
 ## Index
 
 * [Setup](Ruby-and-Rails-setup-on-OSX#setup)
-* [Install Ruby](Ruby-and-Rails-setup-on-OSX#install-ruby)
-* [Install Rails](Ruby-and-Rails-setup-on-OSX#install-rails)
+* [Install Ruby and Rails with RVM](Ruby-and-Rails-setup-on-OSX#install-with-rvm)
+* [Install Ruby and Rails with Rbenv](Ruby-and-Rails-setup-on-OSX#install-with-rbenv)
 * [References](Ruby-and-Rails-setup-on-OSX#references)
 
 
@@ -51,6 +51,10 @@ And install all the packages needed for Ruby development:
 $ brew install apple-gcc42 autoconf pkg-config git
 ```
 
+## Install Ruby and Rails with rvm
+
+## Install Ruby and Rails with rbenv
+
 ### Install rbenv
 
 Rbenv can be installed cloning its repository to ~/.rbenv hidden directory. I prefer to use brew:
@@ -67,7 +71,7 @@ if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
 
 Close your terminal and reopen it.
 
-## Install Ruby
+### Install Ruby
 
 ```console
 $ rbenv install 2.1.2
@@ -122,7 +126,7 @@ $ echo rubygems-bundler >> ~/.rbenv/default-gems
 $ mkdir ~/.rbenv
 ```
 
-## Install Rails
+### Install Rails
 
 ```console
 $ gem install rails
