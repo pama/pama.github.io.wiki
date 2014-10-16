@@ -12,7 +12,6 @@ I recommend you to read Hmebrew and rbenv documentation as this How To may be ou
 * [Install Ruby and Rails with Rbenv](Ruby-and-Rails-setup-on-OSX#install-with-rbenv)
 * [References](Ruby-and-Rails-setup-on-OSX#references)
 
-
 ## Setup
 
 ### Install Apple command-line tools
@@ -53,6 +52,19 @@ $ brew install apple-gcc42 autoconf pkg-config git
 
 ## Install Ruby and Rails with rvm
 
+```
+$ \curl -sSL https://get.rvm.io | bash -s stable
+```
+
+```
+$ source /Users/pama/.rvm/scripts/rvm
+```
+
+```
+$ rvm reinstall 2.1.2 --disable-binary
+```
+
+### Create 
 ## Install Ruby and Rails with rbenv
 
 ### Install rbenv
