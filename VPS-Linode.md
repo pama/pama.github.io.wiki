@@ -10,15 +10,15 @@ This tutorial assumes that 'Ubuntu 14.04 LTS' Linode distribution is being used.
 
 ## VPS basic setup
 
-In this tutorial I'm assuming that the VPS has the public IP 45.56.64.204. To get your VPS IP, go to 'Remote Access' section available in 'Linode Manager'. You should replace all the IPs addresses in this tutorial with your own.
+In this tutorial I'm assuming that the VPS has the public IP 45.56.64.204. To get your VPS IP, go to 'Remote Access' section available in 'Linode Manager'. You should replace all the IPs addresses in this tutorial with your VPS IP.
 
-For basic configuration you need to access to your VPS as a root user. Open your terminal, and type:
+For basic configuration you need to access to your VPS as a root user. Open your terminal and type:
 
 ```
-$ ssh root@ip
+$ ssh root@45.56.64.204
 ```
 
-to open a new ssh session. Ip should be replaced by the VPS ip. .
+to open a new ssh session.
 
 ### Hostname
 
@@ -34,6 +34,38 @@ hostname command should return the selected hostname:
 ```
 $ hostname
 acheron
+```
+
+Now you need to open '/etc/hosts'. I like to use vim:
+
+```
+$ vim /etc/hosts
+```
+
+And you should see something similar to:
+
+```
+127.0.0.1       localhost
+127.0.1.1       ubuntu
+
+# The following lines are desirable for IPv6 capable hosts
+::1     localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+```
+
+After 127.9.1.1, type your VPS IP, press tab, and type your VPS hostname:
+
+
+```
+127.0.0.1       localhost
+127.0.1.1       ubuntu
+45.56.64.204    acheron
+
+# The following lines are desirable for IPv6 capable hosts
+::1     localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
 ```
 
 ### Time Zone
