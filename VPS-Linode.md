@@ -12,13 +12,13 @@ This tutorial assumes that 'Ubuntu 14.04 LTS' Linode distribution is being used.
 
 In this tutorial I'm assuming that the VPS has the public IP 45.56.64.204. To get your VPS IP, go to 'Remote Access' section available in 'Linode Manager'. You should replace all the IPs addresses in this tutorial with your VPS IP.
 
-For basic configuration you need to access to your VPS as a root user. Open your terminal and type:
+For basic configuration you need to access to your VPS as a root user. To open a new ssh session to your server, open your terminal and type:
 
 ```
 $ ssh root@45.56.64.204
 ```
 
-to open a new ssh session.
+.
 
 ### Hostname
 
