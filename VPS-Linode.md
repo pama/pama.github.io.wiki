@@ -54,7 +54,7 @@ ff02::1 ip6-allnodes
 ff02::2 ip6-allrouters
 ```
 
-After 127.9.1.1, type your VPS IP, press tab, and type your VPS hostname:
+After 127.0.1.1, type your VPS IP, press tab, and type your VPS hostname:
 
 
 ```
