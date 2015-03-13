@@ -166,4 +166,25 @@ $ rvm use --default 2.2
 
 ## Nginx + Phusion passenger
 
+type:
 
+```
+$ apt-get install libcurl4-openssl-dev
+$ gem install passenger
+$ rvmsudo passenger-install-nginx-module
+``` 
+
+Accept the defaults and when asked, choose 'Yes: download, compile and install Nginx for me'. Now you need to create a init.d startup script for nginx:
+
+```
+sudo wget --no-check-certificate http://github.com/ascarter/nginx-ubuntu-rvm/raw/master/nginx -O /etc/init.d/nginx
+sudo chmod +x /etc/init.d/nginx
+```
+
+Now you can use one of the following commands:
+
+```
+$ sudo /etc/init.d/nginx stop
+$ sudo /etc/init.d/nginx start
+$ sudo /etc/init.d/nginx restart
+```
