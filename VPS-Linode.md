@@ -18,8 +18,6 @@ For basic configuration you need to access to your VPS as a root user. To open a
 $ ssh root@45.56.64.204
 ```
 
-.
-
 ### Hostname
 
 I like to use Greek mythologic figures for my hostnames. For the current example I've chosen 'acheron', the river of pain:
@@ -69,4 +67,61 @@ ff02::2 ip6-allrouters
 ```
 
 ### Time Zone
+
+In the terminal, type:
+
+```
+$ dpkg-reconfigure tzdata
+```
+
+### Default language pack
+
+Add default language pack to avoid LANG errors: 
+
+```
+$ cat <<"EOF" > /var/lib/locales/supported.d/en
+en_US ISO-8859-1
+en_US.UTF-8 UTF-8
+en_US.ISO-8859-15 ISO-8859-15
+EOF
+```
+
+And reconfigure locales:
+
+```
+$ dpkg-reconfigure locales
+```
+
+**NOTE:** If for some reason you get problems like:
+
+```
+perl: warning: Falling back to the standard locale ("C").
+locale: Cannot set LC_CTYPE to default locale: No such file or directory
+locale: Cannot set LC_ALL to default locale: No such file or directory
+```
+
+Edit .bashrc host file:
+
+```
+$ vim /home/rails/.bashrc
+```
+
+And add the following lines:
+
+```
+export LC_CTYPE=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+```
+
+
+
+### Update your system
+
+```
+$ apt-get update
+$ apt-get upgrade
+```
+
+## Nginx + Phusion passenger
+
 
