@@ -122,6 +122,48 @@ $ apt-get update
 $ apt-get upgrade
 ```
 
+## Create a new user to host the rails apps
+
+```
+$ adduser rails
+$ usermod -a -G sudo rails
+```
+logut and reconnect with the new user:
+
+```
+$ logout
+$ ssh rails@45.56.64.204
+```
+
+## Install RVM
+
+type:
+
+```
+$ gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+$ \curl -sSL https://get.rvm.io | bash -s stable
+```
+
+After installing run:
+
+```
+$ source ~/.rvm/scripts/rvm
+$ type rvm | head -n 1
+```
+
+And you should see:
+
+```
+rvm is a function
+```
+
+To install ruby 2.2 type:
+
+```
+$ rvm install 2.2
+$ rvm use --default 2.2 
+```
+
 ## Nginx + Phusion passenger
 
 
