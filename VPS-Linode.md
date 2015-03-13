@@ -113,7 +113,7 @@ export LC_CTYPE=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 ```
 
-
+TODO: reload bashrc and run dpkg-reconfigure locales again 
 
 ### Update your system
 
