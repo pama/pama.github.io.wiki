@@ -220,20 +220,21 @@ $ gem install rails
 
 **NB:** you should create a gemset for each project you will deploy
 
-Now we need to create a directory to hold our rails applications
+Create a directory to hold our rails applications
 
 ```
 $ mkdir ~/webapps
 ```
 
-Now we need to create the rails app:
+Create a new Rails app:
 
 ```
 $ rails new ~/webapps/my_test
 $ cd ~/webapps/my_test
 ```
 
-And create a rvm project:
+And create a rvm project inside `~/webapps/my_test` directory:
  
 ```
-$
+$ rvm --ruby-version use 2.2@my_test
+```
