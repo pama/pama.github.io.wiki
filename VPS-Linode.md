@@ -76,6 +76,24 @@ $ dpkg-reconfigure tzdata
 
 ### Default language pack
 
+Edit .bashrc host file:
+
+```
+$ vim /root/.bashrc
+```
+
+And add the following lines:
+
+```
+export LC_CTYPE=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+```
+
+Save and quit. Reload .bashrc
+
+```
+```
+
 Add default language pack to avoid LANG errors: 
 
 ```
@@ -91,29 +109,6 @@ And reconfigure locales:
 ```
 $ dpkg-reconfigure locales
 ```
-
-**NOTE:** If for some reason you get problems like:
-
-```
-perl: warning: Falling back to the standard locale ("C").
-locale: Cannot set LC_CTYPE to default locale: No such file or directory
-locale: Cannot set LC_ALL to default locale: No such file or directory
-```
-
-Edit .bashrc host file:
-
-```
-$ vim /home/rails/.bashrc
-```
-
-And add the following lines:
-
-```
-export LC_CTYPE=en_US.UTF-8
-export LC_ALL=en_US.UTF-8
-```
-
-TODO: reload bashrc and run dpkg-reconfigure locales again 
 
 ### Update your system
 
