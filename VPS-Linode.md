@@ -3,8 +3,8 @@ This tutorial assumes that 'Ubuntu 14.04 LTS' Linode distribution is being used.
 ## Document content
 
 * VPS basic setup
-* Installation of Nginx + Phusion passenger through official Phusion Passenger APT repository
-* RVM Installation to setup ruby 2.2
+* RVM with Ruby 2.2
+* Nginx + Phusion Passenger
 * Configure Ngnix to host a domain
 * First deploy with capistrano (TODO)
 
@@ -130,7 +130,7 @@ $ logout
 $ ssh rails@45.56.64.204
 ```
 
-## Install RVM
+## RVM with Ruby 2.2
 
 type:
 
@@ -152,14 +152,14 @@ And you should see:
 rvm is a function
 ```
 
-To install ruby 2.2 type:
+To install Ruby 2.2 type:
 
 ```
 $ rvm install 2.2
 $ rvm use --default 2.2 
 ```
 
-## Nginx + Phusion passenger
+## Nginx + Phusion Passenger
 
 type:
 
@@ -176,7 +176,7 @@ sudo wget --no-check-certificate http://github.com/ascarter/nginx-ubuntu-rvm/raw
 sudo chmod +x /etc/init.d/nginx
 ```
 
-Now you can use one of the following commands:
+For starting nginx, you should use one of the following commands:
 
 ```
 $ sudo /etc/init.d/nginx stop
@@ -184,7 +184,15 @@ $ sudo /etc/init.d/nginx start
 $ sudo /etc/init.d/nginx restart
 ```
 
-Alternatively you may use `sudo service nginx` instead `sudo /etc/init.d/`. Finally we need to add the service to run at startup:
+or
+
+```
+$ sudo service nginx stop
+$ sudo service nginx start
+$ sudo service nginx restart
+```
+
+Finally, we need to set the ngninx service to run at startup:
 
 ```
 $ sudo update-rc.d nginx defaults
