@@ -117,13 +117,13 @@ $ apt-get update
 $ apt-get upgrade
 ```
 
-## Create a new user to host the rails apps
+### Create a new user to host the rails apps
 
 ```
 $ adduser rails
 $ usermod -a -G sudo rails
 ```
-logut and reconnect with the new user:
+logout and reconnect with the new user:
 
 ```
 $ logout
@@ -142,7 +142,7 @@ $ \curl -sSL https://get.rvm.io | bash -s stable
 After installing run:
 
 ```
-$ source ~/.rvm/scripts/rvm
+$ source /home/rails/.rvm/scripts/rvm
 $ type rvm | head -n 1
 ```
 
