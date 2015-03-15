@@ -164,7 +164,7 @@ $ rvm use --default 2.2
 type:
 
 ```
-$ apt-get install libcurl4-openssl-dev
+$ sudo apt-get install libcurl4-openssl-dev
 $ gem install passenger
 $ rvmsudo passenger-install-nginx-module
 ``` 
@@ -183,3 +183,5 @@ $ sudo /etc/init.d/nginx stop
 $ sudo /etc/init.d/nginx start
 $ sudo /etc/init.d/nginx restart
 ```
+
+Alternatively you may use `sudo service nginx` instead `sudo /etc/init.d/`
