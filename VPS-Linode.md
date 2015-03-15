@@ -184,4 +184,48 @@ $ sudo /etc/init.d/nginx start
 $ sudo /etc/init.d/nginx restart
 ```
 
-Alternatively you may use `sudo service nginx` instead `sudo /etc/init.d/`
+Alternatively you may use `sudo service nginx` instead `sudo /etc/init.d/`. Finally we need to add the service to run at startup:
+
+```
+$ sudo update-rc.d nginx defaults
+```
+
+## Install rails and test it with Nginx
+
+Because we are setting up a production environment, we don't want to install gem docs:
+
+```
+$ echo gem: --no-document >> ~/.gemrc
+```
+To create a test rails application you should create a compartmentalized independent ruby setup, where ruby, gems and irb will be separated and self-contained from the system, and from other self-contained setups.
+
+```
+$ rvm gemset create test
+```
+
+Load the gemset and install rails:
+
+```
+$ rvm gemset use test
+$ gem install rails
+```
+
+**NB:** you should create a gemset for each project you will deploy
+
+Now we need to create a directory to hold our rails applications
+
+```
+$ mkdir ~/webapps
+```
+
+Now we need to create the rails app:
+
+```
+$ rails new ~/webapps/my_test
+$ cd ~/webapps/my_test
+```
+
+And create a rvm project:
+ 
+```
+$
