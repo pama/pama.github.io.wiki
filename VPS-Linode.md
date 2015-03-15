@@ -236,5 +236,5 @@ $ cd ~/webapps/my_test
 And create a rvm project inside `~/webapps/my_test` directory:
  
 ```
-$ rvm --ruby-version use 2.2@my_test
+$ rvm --ruby-version use 2.2@test
 ```
