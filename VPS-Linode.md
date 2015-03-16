@@ -1,7 +1,7 @@
-This document guides you through a Linode virtual private server configuration, allowing you to deploy your Rails project. By the end of this tutorial you will have:
+This document will guide you through a Linode virtual private server configuration, allowing you to deploy your Rails projects. By the end of this tutorial you will have:
 
 * Ruby 2.2 and Rails 4.2 managed by RVM
-* Nginx web server with Passenger Phusion
+* Nginx web server running rails applications with Passenger Phusion
 * Postgresql
 
 ## Index
@@ -12,7 +12,7 @@ This document guides you through a Linode virtual private server configuration, 
 * Host a rails application
 * Setup capistrano and deploy (TODO)
 
-The current tutorial assumes that 'Ubuntu 14.04 LTS' Linode distribution is being used and that the VPS public IP is 45.56.64.204. You will need to replace all addresses in this document examples with your VPS IP.
+The current tutorial assumes that 'Ubuntu 14.04 LTS' Linode distribution is being used and that the VPS public IP is 45.56.64.204. You will need to replace all addresses in the examples with your VPS IP.
 
 ## VPS basic setup
 
