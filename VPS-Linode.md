@@ -6,9 +6,13 @@ This document will guide you through a Linode virtual private server configurati
 
 ## Index
 
-* [VPS setup](#vps-basic-setup)
-* RVM, Ruby 2.2 and Rails 4.2
-* Nginx + Phusion Passenger
+* [VPS setup](VPS-Linode#vps-setup)
+  * [Hostname](VPS-Linode#hostname)
+  * [Time zone](VPS-Linode#time-zone)
+  * [Default language pack](VPS-Linode#default-language-pack)
+  * [Update your system](VPS-Linode#update-your-system)
+* [RVM, Ruby 2.2 and Rails 4.2](VPS-Linode#rvm-ruby-22-and-rails-42)
+* [Nginx + Phusion Passenger]
 * Host a rails application
 * Setup capistrano and deploy (TODO)
 
@@ -72,7 +76,7 @@ ff02::1 ip6-allnodes
 ff02::2 ip6-allrouters
 ```
 
-### Time Zone
+### Time zone
 
 In the terminal, type:
 
