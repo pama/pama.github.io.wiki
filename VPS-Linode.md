@@ -342,3 +342,5 @@ And you should see dashboard#index being rendered in your browser.
 * Install Postgresql
 * Install munin and monit
 * Install a mail server
+* Deploy the application in our own domain
+* Deploy using capistrano
