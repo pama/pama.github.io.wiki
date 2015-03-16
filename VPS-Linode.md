@@ -11,8 +11,11 @@ This document will guide you through a Linode virtual private server configurati
   * [Time zone](VPS-Linode#time-zone)
   * [Default language pack](VPS-Linode#default-language-pack)
   * [Update your system](VPS-Linode#update-your-system)
-* [RVM, Ruby 2.2 and Rails 4.2](VPS-Linode#rvm-ruby-22-and-rails-42)
-* [Nginx + Phusion Passenger]
+  * [Create a new user to host the rails apps](VPS-Linode#create-a-new-user-to-host-the-rails-apps)
+  * [TODO: Making the ssh environment comfortable](VPS-Linode#making-the-ssh-environment-comfortable)
+* [RVM and Ruby 2.2 installation](VPS-Linode#rvm-and-ruby-22-installation)
+* [Nginx with Phusion Passenger installation](VPS-Linode#nginx-with-phusion-passenger-installation)
+* Create a rails application 
 * Host a rails application
 * Setup capistrano and deploy (TODO)
 
@@ -146,7 +149,11 @@ $ logout
 $ ssh rails@45.56.64.204
 ```
 
-## RVM, Ruby 2.2 and Rails 4.2
+### Making the ssh environment comfortable
+
+TODO
+
+## RVM and Ruby 2.2 installation
 
 Type:
 
@@ -175,7 +182,7 @@ $ rvm install 2.2
 $ rvm use --default 2.2 
 ```
 
-## Nginx + Phusion Passenger
+## Nginx with Phusion Passenger installation
 
 type:
 
@@ -193,10 +200,6 @@ sudo chmod +x /etc/init.d/nginx
 ```
 
 For starting nginx, you should use one of the following commands:
-
-
-
-or
 
 ```
 $ sudo service nginx stop
