@@ -10,7 +10,7 @@ This document will guide you through a Linode virtual private server configurati
   * [Hostname](VPS-Linode#hostname)
   * [Time zone](VPS-Linode#time-zone)
   * [Default language pack](VPS-Linode#default-language-pack)
-  * [Update your system](VPS-Linode#update-your-system)
+  * [Update](VPS-Linode#update)
   * [Create a new user to host the rails apps](VPS-Linode#create-a-new-user-to-host-the-rails-apps)
   * [TODO: Making the ssh environment comfortable](VPS-Linode#making-the-ssh-environment-comfortable)
 * [RVM and Ruby 2.2 installation](VPS-Linode#rvm-and-ruby-22-installation)
@@ -126,7 +126,7 @@ And reconfigure locales:
 $ dpkg-reconfigure locales
 ```
 
-### Update your system
+### Update
 
 ```
 $ apt-get update
