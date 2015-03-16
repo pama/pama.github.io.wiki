@@ -18,7 +18,7 @@ This document will guide you through a Linode virtual private server configurati
 * [Create a test rails application](VPS-Linode#create-a-test-rails-application)
   * [Gemset](VPS-Linode#gemset)
   * [Rails 4.2](VPS-Linode#rails-42)
-  * [nginx.conf]((VPS-Linode#nginxconf)
+  * [nginx.conf](VPS-Linode#nginxconf)
 * Setup capistrano and deploy (TODO)
 
 The current tutorial assumes that 'Ubuntu 14.04 LTS' Linode distribution is being used and that the VPS public IP is 45.56.64.204. You will need to replace all addresses in the examples with your VPS IP.
