@@ -15,8 +15,10 @@ This document will guide you through a Linode virtual private server configurati
   * [TODO: Making the ssh environment comfortable](VPS-Linode#making-the-ssh-environment-comfortable)
 * [RVM and Ruby 2.2 installation](VPS-Linode#rvm-and-ruby-22-installation)
 * [Nginx with Phusion Passenger installation](VPS-Linode#nginx-with-phusion-passenger-installation)
-* Create a rails application 
-* Host a rails application
+* [Create a test rails application](VPS-Linode#create-a-test-rails-application)
+  * [Rails 4.2](VPS-Linode#rails-42)
+  * [New rails app and environment variables]((VPS-Linode#new-rails-app-and-environment-variables)
+  * [nginx.conf]((VPS-Linode#nginxconf)
 * Setup capistrano and deploy (TODO)
 
 The current tutorial assumes that 'Ubuntu 14.04 LTS' Linode distribution is being used and that the VPS public IP is 45.56.64.204. You will need to replace all addresses in the examples with your VPS IP.
