@@ -1,22 +1,28 @@
-This tutorial assumes that 'Ubuntu 14.04 LTS' Linode distribution is being used.
+This document guides you through a Linode virtual private server configuration, allowing you to deploy your Rails project. By the end of this tutorial you will have:
 
-## Document content
+* Ruby 2.2 and Rails 4.2 managed by RVM
+* Nginx web server with Passenger Phusion
+* Postgresql
 
-* VPS basic setup
-* RVM with Ruby 2.2
+## Index
+
+* VPS setup
+* RVM with Ruby 2.2 and Rails
 * Nginx + Phusion Passenger
-* Configure Ngnix to host a domain
-* First deploy with capistrano (TODO)
+* Host a rails application
+* Setup capistrano and deploy (TODO)
+
+The current tutorial assumes that 'Ubuntu 14.04 LTS' Linode distribution is being used and that the VPS public IP is 45.56.64.204. You will need to replace all addresses in this document examples with your VPS IP.
 
 ## VPS basic setup
 
-In this tutorial I'm assuming that the VPS has the public IP 45.56.64.204. To get your VPS IP, go to 'Remote Access' section available in 'Linode Manager'. You should replace all the IPs addresses in this tutorial with your VPS IP.
-
-For basic configuration you need to access to your VPS as a root user. To open a new ssh session to your server, open your terminal and type:
+Open your terminal and type:
 
 ```
 $ ssh root@45.56.64.204
 ```
+
+to access to your VPS as a root user.
 
 ### Hostname
 
@@ -34,7 +40,7 @@ $ hostname
 acheron
 ```
 
-Now you need to open '/etc/hosts'. I like to use vim:
+Open '/etc/hosts'. I like to use vim for that:
 
 ```
 $ vim /etc/hosts
@@ -74,6 +80,8 @@ In the terminal, type:
 $ dpkg-reconfigure tzdata
 ```
 
+And choose your location.
+
 ### Default language pack
 
 Edit .bashrc host file:
@@ -92,9 +100,10 @@ export LC_ALL=en_US.UTF-8
 Save and quit. Reload .bashrc
 
 ```
+$ source /root/.bashrc
 ```
 
-Add default language pack to avoid LANG errors: 
+Add a default language pack to avoid LANG errors: 
 
 ```
 $ cat <<"EOF" > /var/lib/locales/supported.d/en
@@ -119,10 +128,13 @@ $ apt-get upgrade
 
 ### Create a new user to host the rails apps
 
+To create a 'rails' user with root access:
+
 ```
 $ adduser rails
 $ usermod -a -G sudo rails
 ```
+
 logout and reconnect with the new user:
 
 ```
@@ -132,7 +144,7 @@ $ ssh rails@45.56.64.204
 
 ## RVM with Ruby 2.2
 
-type:
+Type:
 
 ```
 $ gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
@@ -178,11 +190,7 @@ sudo chmod +x /etc/init.d/nginx
 
 For starting nginx, you should use one of the following commands:
 
-```
-$ sudo /etc/init.d/nginx stop
-$ sudo /etc/init.d/nginx start
-$ sudo /etc/init.d/nginx restart
-```
+
 
 or
 
@@ -190,6 +198,14 @@ or
 $ sudo service nginx stop
 $ sudo service nginx start
 $ sudo service nginx restart
+```
+
+you can do the same with:
+
+```
+$ sudo /etc/init.d/nginx stop
+$ sudo /etc/init.d/nginx start
+$ sudo /etc/init.d/nginx restart
 ```
 
 Finally, we need to set the ngninx service to run at startup:
@@ -206,7 +222,9 @@ Because we are setting up a production environment, we don't want to install gem
 $ echo gem: --no-document >> ~/.gemrc
 ```
 
-### New test rails application
+It will speak up your `bundle install` command
+
+### New rails application
 
 To create a test rails application I recommend you to create a compartmentalized independent ruby setup, where ruby, gems and irb will be separated and self-contained from the system, and from other self-contained setups. In this example, you will create a 'test' gemset:
 
@@ -254,14 +272,20 @@ Edit `config/routes.rb`and add the following route:
 root 'dashboard#index'
 ```
 
-Opening 'config/secrets.yml' in the end of the file you will see:
+Inside 'config/secrets.yml'
+
+```
+$ cat config/secrets.yml
+```
+
+At the end of the file you will see:
 
 ```
 production:
   secret_key_base: <%= ENV["SECRET_KEY_BASE"] %>
 ```
 
-You need to setup SECRET_KEY_BASE as an environment variable. You need to generate a secret key:
+You need to setup SECRET_KEY_BASE as an environment variable. Generate a secret key:
 
 ```
 $ RAILS_ENV=production rake secret
@@ -285,7 +309,7 @@ Save and type:
 $ source /etc/profile
 ```
 
-To load it. You can verify if everything is as expected typing:
+To load it. Verify with:
 
 ```
 $ env | grep SECRET_KEY_BASE
@@ -310,7 +334,7 @@ location / {
 }
 ```
 
-Inide server. Comment the lines and add the following lines:
+that is under server section and comment the lines inside location section. Add the following lines:
 
 ```
 location / {
