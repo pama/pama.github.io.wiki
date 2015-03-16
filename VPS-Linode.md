@@ -6,15 +6,15 @@ This document will guide you through a Linode virtual private server configurati
 
 ## Index
 
-* VPS setup
-* RVM with Ruby 2.2 and Rails
+* [VPS setup](#vps-basic-setup)
+* RVM, Ruby 2.2 and Rails 4.2
 * Nginx + Phusion Passenger
 * Host a rails application
 * Setup capistrano and deploy (TODO)
 
 The current tutorial assumes that 'Ubuntu 14.04 LTS' Linode distribution is being used and that the VPS public IP is 45.56.64.204. You will need to replace all addresses in the examples with your VPS IP.
 
-## VPS basic setup
+## VPS setup
 
 Open your terminal and type:
 
@@ -142,7 +142,7 @@ $ logout
 $ ssh rails@45.56.64.204
 ```
 
-## RVM with Ruby 2.2
+## RVM, Ruby 2.2 and Rails 4.2
 
 Type:
 
