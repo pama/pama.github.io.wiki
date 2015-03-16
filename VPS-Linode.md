@@ -16,8 +16,9 @@ This document will guide you through a Linode virtual private server configurati
 * [RVM and Ruby 2.2 installation](VPS-Linode#rvm-and-ruby-22-installation)
 * [Nginx with Phusion Passenger installation](VPS-Linode#nginx-with-phusion-passenger-installation)
 * [Create a test rails application](VPS-Linode#create-a-test-rails-application)
+  * [Gemset](VPS-Linode#gemset)
   * [Rails 4.2](VPS-Linode#rails-42)
-  * [New rails app and environment variables]((VPS-Linode#new-rails-app-and-environment-variables)
+  * [New rails app and environment variables](VPS-Linode#new-rails-app-and-environment-variables)
   * [nginx.conf]((VPS-Linode#nginxconf)
 * Setup capistrano and deploy (TODO)
 
@@ -223,7 +224,7 @@ Finally, we need to set the ngninx service to run at startup:
 $ sudo update-rc.d nginx defaults
 ```
 
-## Install Rails 4.2 and test it with Nginx
+## Create a test rails application
 
 Because we are setting up a production environment, we don't want to install gem docs:
 
@@ -231,9 +232,7 @@ Because we are setting up a production environment, we don't want to install gem
 $ echo gem: --no-document >> ~/.gemrc
 ```
 
-It will speak up your `bundle install` command
-
-### New rails application
+### Gemset 
 
 To create a test rails application I recommend you to create a compartmentalized independent ruby setup, where ruby, gems and irb will be separated and self-contained from the system, and from other self-contained setups. In this example, you will create a 'test' gemset:
 
@@ -241,11 +240,15 @@ To create a test rails application I recommend you to create a compartmentalized
 $ rvm gemset create test
 ```
 
+Load the gemset
+
+### Rails 4.2
+
 Load the gemset and install rails:
 
 ```
 $ rvm gemset use test
-$ gem install rails
+$ gem install rails -v 4.2
 ```
 
 **NB:** you should create a gemset for each project you will deploy
@@ -269,7 +272,7 @@ And create a rvm project inside `~/webapps/my_test` directory:
 $ rvm --ruby-version use 2.2@test
 ```
 
-You need to create a controller with an action and set is as root at `config/routes.rb`:
+You need to create a controller with an action and set it as root at `config/routes.rb`:
 
 ```
 $ rails g controller dashboard index
@@ -281,20 +284,20 @@ Edit `config/routes.rb`and add the following route:
 root 'dashboard#index'
 ```
 
-Inside 'config/secrets.yml'
+Inspecting 'config/secrets.yml'
 
 ```
 $ cat config/secrets.yml
 ```
 
-At the end of the file you will see:
+We realize that in production environment, at the the end of the file rails is expecting SECRET_KEY_BASE environment variable:
 
 ```
 production:
   secret_key_base: <%= ENV["SECRET_KEY_BASE"] %>
 ```
 
-You need to setup SECRET_KEY_BASE as an environment variable. Generate a secret key:
+You need to setup SECRET_KEY_BASE. Generate a secret key:
 
 ```
 $ RAILS_ENV=production rake secret
@@ -312,13 +315,13 @@ And set the environment variable with the result of the `rake secret` command:
 export SECRET_KEY_BASE=GENERATED_CODE
 ```
 
-Save and type:
+Save and type and reload `/etc/profile`:
 
 ```
 $ source /etc/profile
 ```
 
-To load it. Verify with:
+Verify it with:
 
 ```
 $ env | grep SECRET_KEY_BASE
@@ -326,7 +329,7 @@ $ env | grep SECRET_KEY_BASE
 
 And you should see the secret key you have inserted.
 
-### Setup nginx.conf
+### nginx.conf
 
 Finally we need to configure nginx.conf to load our test rails app.
 
@@ -334,7 +337,7 @@ Finally we need to configure nginx.conf to load our test rails app.
 $ sudo vim /opt/nginx/conf/nginx.conf
 ```
 
-locate the following code:
+locate the following text inside server section:
 
 ```
 location / {
@@ -343,7 +346,7 @@ location / {
 }
 ```
 
-that is under server section and comment the lines inside location section. Add the following lines:
+Comment it an add the following lines:
 
 ```
 location / {
