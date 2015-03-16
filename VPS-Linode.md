@@ -18,7 +18,6 @@ This document will guide you through a Linode virtual private server configurati
 * [Create a test rails application](VPS-Linode#create-a-test-rails-application)
   * [Gemset](VPS-Linode#gemset)
   * [Rails 4.2](VPS-Linode#rails-42)
-  * [New rails app and environment variables](VPS-Linode#new-rails-app-and-environment-variables)
   * [nginx.conf]((VPS-Linode#nginxconf)
 * Setup capistrano and deploy (TODO)
 
