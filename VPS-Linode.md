@@ -198,14 +198,17 @@ Finally, we need to set the ngninx service to run at startup:
 $ sudo update-rc.d nginx defaults
 ```
 
-## Install rails and test it with Nginx
+## Install Rails 4.2 and test it with Nginx
 
 Because we are setting up a production environment, we don't want to install gem docs:
 
 ```
 $ echo gem: --no-document >> ~/.gemrc
 ```
-To create a test rails application you should create a compartmentalized independent ruby setup, where ruby, gems and irb will be separated and self-contained from the system, and from other self-contained setups.
+
+### New test rails application
+
+To create a test rails application I recommend you to create a compartmentalized independent ruby setup, where ruby, gems and irb will be separated and self-contained from the system, and from other self-contained setups. In this example, you will create a 'test' gemset:
 
 ```
 $ rvm gemset create test
@@ -220,7 +223,7 @@ $ gem install rails
 
 **NB:** you should create a gemset for each project you will deploy
 
-Create a directory to hold our rails applications
+Create a directory to hold your new rails application:
 
 ```
 $ mkdir ~/webapps
@@ -238,3 +241,46 @@ And create a rvm project inside `~/webapps/my_test` directory:
 ```
 $ rvm --ruby-version use 2.2@test
 ```
+
+### Setup nginx.conf
+
+If you open 'config/secrets.yml' in the end of the file you will see:
+
+```
+production:
+  secret_key_base: <%= ENV["SECRET_KEY_BASE"] %>
+```
+
+You need to setup SECRET_KEY_BASE as an environment variable. You need to generate a secret key:
+
+```
+$ RAILS_ENV=production rake secret
+```
+
+Open `/etc/profile`
+
+```
+$ sudo vim /etc/profile
+```
+
+And set the environment variable with the result of the `rake secret` command:
+
+```
+export SECRET_KEY_BASE=GENERATED_CODE
+```
+
+Save and type:
+
+```
+$ source /etc/profile
+```
+
+To load it. You can verify if everything is as expected typing:
+
+```
+$ env | grep SECRET_KEY_BASE
+```
+
+And you should see the secret key you have inserted.
+
+
