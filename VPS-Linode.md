@@ -242,9 +242,19 @@ And create a rvm project inside `~/webapps/my_test` directory:
 $ rvm --ruby-version use 2.2@test
 ```
 
-### Setup nginx.conf
+You need to create a controller with an action and set is as root at `config/routes.rb`:
 
-If you open 'config/secrets.yml' in the end of the file you will see:
+```
+$ rails g controller dashboard index
+```
+
+Edit `config/routes.rb`and add the following route:
+
+```ruby
+root 'dashboard#index'
+```
+
+Opening 'config/secrets.yml' in the end of the file you will see:
 
 ```
 production:
@@ -283,4 +293,52 @@ $ env | grep SECRET_KEY_BASE
 
 And you should see the secret key you have inserted.
 
+### Setup nginx.conf
 
+Finally we need to configure nginx.conf to load our test rails app.
+
+```
+$ sudo vim /opt/nginx/conf/nginx.conf
+```
+
+locate the following code:
+
+```
+location / {
+    root   html;
+    index  index.html index.htm;
+}
+```
+
+Inide server. Comment the lines and add the following lines:
+
+```
+location / {
+    # root   html;
+    # index  index.html index.htm;
+
+    root /home/rails/webapps/my_test/public;
+    passenger_enabled on;
+    passenger_ruby /home/rails/.rvm/gems/ruby-2.2@test/wrappers/ruby;
+}
+```
+
+Save and exit. Restart the server:
+
+```
+$ sudo service nginx restart
+```
+
+Go to your browser and type the IP address of your VPS:
+
+```
+http://45.56.64.204/
+```
+
+And you should see dashboard#index being rendered in your browser.
+
+## TODO
+
+* Install Postgresql
+* Install munin and monit
+* Install a mail server
