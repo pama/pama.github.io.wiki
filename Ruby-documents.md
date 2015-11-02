@@ -13,7 +13,7 @@ The 'Learn to program' book will give you a quick overview of the language even 
 
 #### Intermediate
 
-* [Eloquent Ruby](http://www.amazon.com/Eloquent-Ruby-Addison-Wesley-Professional-Series/dp/
+* [Eloquent Ruby](http://www.amazon.com/Eloquent-Ruby-Addison-Wesley-Professional/dp/0321584104)
 
 #### Advanced
 
