@@ -8,6 +8,11 @@
 
 * [The Rails 3 Way](http://www.amazon.co.uk/Rails-Way-Addison-Wesley-Professional-Ruby/dp/0321601661/ref=sr_1_1?s=books&ie=UTF8&qid=1347795948&sr=1-1)
 
+#### Videos
+
+* [Ruby on Rails - Level I](https://pragmaticstudio.com/rails)
+* [Ruby on Rails - Level II](https://pragmaticstudio.com/rails-ii)
+
 ## Articles
 
 ### Validations and Contexts
