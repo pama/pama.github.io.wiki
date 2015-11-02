@@ -6,7 +6,7 @@
 
 #### Intermediate
 
-* [The Rails 3 Way](http://www.amazon.co.uk/Rails-Way-Addison-Wesley-Professional-Ruby/dp/0321601661/ref=sr_1_1?s=books&ie=UTF8&qid=1347795948&sr=1-1)
+* [The Rails 4 Way](http://www.amazon.co.uk/Rails-Way-Addison-Wesley-Professional-Ruby/dp/0321944275/)
 
 #### Videos
 
