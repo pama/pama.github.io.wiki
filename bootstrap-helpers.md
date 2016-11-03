@@ -3,15 +3,38 @@ create `app/helpers/bootstrap_helper.rb` and add:
 ``` ruby
 module BootstrapHelper
   def bootstrap_class_for flash_type
-    { notice: 'alert-success', success: 'alert-success', error: 'alert-danger', warning: 'alert-warning'}[flash_type.to_sym]
+    {
+      success: "alert-success",
+      error: "alert-error",
+      alert: "alert-danger",
+      notice: "alert-info"
+    }[flash_type.to_sym] || flash_type.to_s
   end
+  
+  def bootstrap_glyphs_icon(flash_type)
+    {
+      success: "glyphicon-ok",
+      error: "glyphicon-exclamation-sign",
+      alert: "glyphicon-warning-sign",
+      notice: "glyphicon-info-sign"
+    }[flash_type.to_sym] || 'glyphicon-screenshot'
+  end
+    
 
   def flash_messages(opts = {})
+    # TODO: <span class="glyphicon #{bootstrap_glyphs_icon(msg_type)}" aria-hidden="true"></span>
     flash.each do |msg_type, message|
-      concat(content_tag(:div, message, class: "text-center alert #{bootstrap_class_for(msg_type)} fade in") do
-        concat content_tag(:button, 'x'.html_safe, class: 'close', data: {dismiss: 'alert'})
-        concat message
-      end)
+      html = <<-HTML
+        <div class="alert #{bootstrap_class_for(msg_type)} alert-dismissible fade in" role="alert">
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <span class="sr-only">Error:</span>
+          #{message}
+        </div>
+      HTML
+            
+      concat(html.html_safe)
       flash.clear
     end
 
