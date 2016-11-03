@@ -19,8 +19,7 @@ module BootstrapHelper
       notice: "glyphicon-info-sign"
     }[flash_type.to_sym] || 'glyphicon-screenshot'
   end
-    
-
+  
   def flash_messages(opts = {})
     # TODO: <span class="glyphicon #{bootstrap_glyphs_icon(msg_type)}" aria-hidden="true"></span>
     flash.each do |msg_type, message|
