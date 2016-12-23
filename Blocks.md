@@ -112,7 +112,7 @@ puts( 3.times { puts 'Hello' } )
 
 ## Block parameters
 
-The time method can pass the iteration number to the block. That is possible through a block parameter, that comes after the **do** keyword. Block parameters are surrounded by pipes:
+The `times` method can pass the iteration number to the block. That is possible through a block parameter, that comes after the **do** keyword. Block parameters are surrounded by pipes:
 
 ``` ruby
 3.times do |i|
