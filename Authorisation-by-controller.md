@@ -25,14 +25,17 @@ At controller level, we need to restrict the user access:
 class ApplicationController < ActionController::Base
 end
 
+# Users must be logged in
 class ApplicationSignedInController < ApplicationController
   before_action :required_login
 
   private
+    # When users are not allowed to access to a controller, we must redirect
     def not_allowed
       redirect_to dashboard_path
     end
 
+    # Redirects to the user dashboard, based on user role
     def dashboard_path
       if current_user.admin?
         admin_root_path
@@ -42,6 +45,7 @@ class ApplicationSignedInController < ApplicationController
     end
 end
 
+# For company controllers
 class CompanyApplicationController < ApplicationSignedInController
   before_action :redirect_if_not_allowed
 
@@ -52,6 +56,7 @@ class CompanyApplicationController < ApplicationSignedInController
   end
 end
 
+# For admin controllers
 class AdminApplicationController < ApplicationSignedInController
   before_action :redirect_if_not_allowed
 
@@ -63,7 +68,7 @@ class AdminApplicationController < ApplicationSignedInController
 end
 ```
 
-Know we need to inherit from the right controller:
+We need to inherit from the right controller:
 
 ```ruby
 # app/controllers/company/users_controller.rb
