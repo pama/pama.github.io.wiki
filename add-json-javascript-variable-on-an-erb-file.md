@@ -53,5 +53,5 @@ After clicking on the link, we can see our users list present in the params:
 ```
 Started GET "/users?id=12&values%5B0%5D%5Bid%5D=1&values%5B0%5D%5Bname%5D=Paulo&values%5B0%5D%5Bage%5D=90&values%5B0%5D%5Bcreated_at%5D=2018-01-06T17%3A33%3A24.816Z&values%5B0%5D%5Bupdated_at%5D=2018-01-06T17%3A33%3A24.816Z&values%5B1%5D%5Bid%5D=2&values%5B1%5D%5Bname%5D=John&values%5B1%5D%5Bage%5D=0&values%5B1%5D%5Bcreated_at%5D=2018-01-06T17%3A33%3A34.324Z&values%5B1%5D%5Bupdated_at%5D=2018-01-06T17%3A33%3A34.324Z" for 127.0.0.1 at 2018-01-06 17:47:34 +0000
 Processing by UsersController#index as JSON
-  Parameters: {"id"=>"12", "values"=>{"0"=>{"id"=>"1", "name"=>"Paulo", "age"=>"90", "created_at"=>"2018-01-06T17:33:24.816Z", "updated_at"=>"2018-01-06T17:33:24.816Z"}, "1"=>{"id"=>"2", "name"=>"John", "age"=>"0", "created_at"=>"2018-01-06T17:33:34.324Z", "updated_at"=>"2018-01-06T17:33:34.324Z"}}}
+  Parameters: {"values"=>{"0"=>{"id"=>"1", "name"=>"Paulo", "age"=>"90", "created_at"=>"2018-01-06T17:33:24.816Z", "updated_at"=>"2018-01-06T17:33:24.816Z"}, "1"=>{"id"=>"2", "name"=>"John", "age"=>"0", "created_at"=>"2018-01-06T17:33:34.324Z", "updated_at"=>"2018-01-06T17:33:34.324Z"}}}
 ```
