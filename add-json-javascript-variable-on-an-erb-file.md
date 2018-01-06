@@ -12,7 +12,7 @@ We need to bind a click event to "json example" link:
 <script type="text/javascript">
   $( document ).on('turbolinks:load', function() {
     
-    // binds click event to the link with test id
+    // binds click event to the link with link_example id
     $('#link_example').click(function(event) {
       
       // we don't want to follow the link, but execute the bind code
