@@ -62,3 +62,12 @@ To make sure that it's working, try to access to the postgres terminal:
 ```
 $ psql -U postgres
 ```
+
+Now we just need to create a superuser for using with rails:
+
+```
+postgres=# CREATE USER luis with password 'luis' SUPERUSER;
+```
+
+Press enter and type `\q` to exist.
+
