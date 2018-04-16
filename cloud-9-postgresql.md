@@ -155,3 +155,22 @@ Download the file with audio:
 ```
 $ wget https://www.dropbox.com/s/s3ullen611tihsi/pama.zip?dl=0
 ```
+
+Rename the file and unzip it to ``
+
+```
+$ mv pama.zip\?dl\=0 pama.zip
+$ unzip pama.zip -d db/seeds/pama
+```
+
+Copy the .env file to the project root. (not provided for security reasons) and bundle:
+
+```
+$ bundle
+```
+
+Then rebuild the database:
+
+```
+$ rails db:drop db:create db:migrate db:seed
+```
