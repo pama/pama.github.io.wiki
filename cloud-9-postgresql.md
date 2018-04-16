@@ -69,5 +69,10 @@ Now we just need to create a superuser for using with rails:
 postgres=# CREATE USER luis with password 'luis' SUPERUSER;
 ```
 
-Press enter and type `\q` to exist.
+And give him permissions to create dbs:
 
+```
+postgres=# ALTER USER luis CREATEDB;
+```
+
+Press enter and type `\q` to exist.
