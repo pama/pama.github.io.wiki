@@ -2,7 +2,7 @@ Create a workspace with Ruby on rails.
 
 # Install Postgresql 10
 
-Stope the built in server, in case it's running:
+Stop the built-in server, in case it's running:
 
 ```
 $ sudo service postgresql stop
@@ -51,7 +51,13 @@ locate:
 local   all             postgres                                peer
 ```
 
-And replace `peer` by `trust`. Save. Start the server:
+And replace `peer` by `trust`. and add the following line:
+
+```
+local   all             luis                                md5
+```
+
+Save. Start the server:
 
 ```
 $ sudo service postgresql start
@@ -63,7 +69,7 @@ Create a ubuntu user:
 $ sudo -u postgres createuser ubuntu
 ```
 
-To make sure that it's working, try to access to the postgres terminal:
+To make sure that it's working, try to access the postgres terminal:
 
 ```
 $ psql -U postgres
@@ -82,3 +88,70 @@ postgres=# ALTER USER luis CREATEDB;
 ```
 
 Press enter and type `\q` to exist.
+
+# Configure GitHub
+
+To generate an SSH key, type the following command:
+
+```
+$ ssh-keygen -t rsa -b 4096 -C "your@email.com"
+```
+
+Replace your@email.com with your email address. Accept all the defaults and set a password. The type:
+
+```
+$ cat ~/.ssh/id_rsa.pub
+```
+
+Copy the file content and add it to Github.
+
+# JamNet setup
+
+Step down from workspace:
+
+```
+$ cd ..
+```
+
+And rename the directory:
+
+```
+$ mv workspace workspace-original
+```
+
+Clone the repoistory:
+
+```
+$ git clone git@github.com:calderJamNet/Jamnet-v3.git workspace
+```
+
+Go to the directory:
+
+```
+$ cd workspace
+```
+
+And install Ruby 2.4.3 and set it as the default version:
+
+```
+$ rvm install 2.4.3
+$ rvm --default 2.4.3
+```
+
+Copy the sample database file:
+
+```
+$ cp config/database.postgresql.yml config/database.yml
+```
+
+Open the `config/database.yml` file and replace the username with `luis` and uncomment the password and add `luis`. Create the database:
+
+```
+$ rails db:create
+```
+
+Download the file with audio:
+
+```
+$ wget https://www.dropbox.com/s/s3ullen611tihsi/pama.zip?dl=0
+```
