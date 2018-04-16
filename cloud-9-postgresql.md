@@ -57,6 +57,12 @@ And replace `peer` by `trust`. Save. Start the server:
 $ sudo service postgresql start
 ```
 
+Create a ubuntu user:
+
+```
+$ sudo -u postgres createuser ubuntu
+```
+
 To make sure that it's working, try to access to the postgres terminal:
 
 ```
