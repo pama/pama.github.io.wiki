@@ -121,7 +121,7 @@ View
 
 Log, first time
 
-``` ruby
+```
 Started GET "/" for ::1 at 2018-09-07 13:36:28 +0100
    (0.6ms)  SELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC
 Processing by HomeController#index as HTML
