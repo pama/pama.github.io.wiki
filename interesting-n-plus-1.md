@@ -77,7 +77,7 @@ view:
 
 ![](https://d.pr/i/yvt9nQ+)
 
-Log, first time
+Log, first hit
 
 ```
 Started GET "/" for ::1 at 2018-09-07 13:39:42 +0100
@@ -90,7 +90,7 @@ Processing by HomeController#index as HTML
 Completed 200 OK in 259ms (Views: 205.7ms | ActiveRecord: 1.7ms)
 ```
 
-Log, 2nd refresh
+Log, 2nd hit
 
 ```
 
@@ -119,7 +119,7 @@ View
 
 ![](https://d.pr/i/dCFsaC+)
 
-Log, first time
+Log, first hit
 
 ```
 Started GET "/" for ::1 at 2018-09-07 13:36:28 +0100
@@ -138,7 +138,7 @@ Processing by HomeController#index as HTML
 Completed 200 OK in 273ms (Views: 243.1ms | ActiveRecord: 2.7ms)
 ```
 
-Log, second refresh
+Log, second hit
 
 ```
 Started GET "/" for ::1 at 2018-09-07 13:36:43 +0100
@@ -156,6 +156,84 @@ Processing by HomeController#index as HTML
 Completed 200 OK in 24ms (Views: 19.9ms | ActiveRecord: 0.8ms)
 ```
 
+## Example 3
+
+controller:
+
+```ruby
+class HomeController < ApplicationController
+  def index
+    @company = Company.first
+    @offers = Offer.all.order(:created_at)
+  end
+end
+```
+
+View:
+
+``` erb
+<table class="table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Published at</th>
+      <th>Company</th>
+      <th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @offers.each do |offer| %>
+      <tr>
+        <td><%= offer.name %></td>
+        <td><%= offer.created_at %></td>
+        <td><%= offer.company.name %></td>
+        <td><%= @company.name %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+``
+
+Log, first hit
+
+```
+Started GET "/" for ::1 at 2018-09-07 14:04:44 +0100
+   (0.1ms)  SELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC
+Processing by HomeController#index as HTML
+  Company Load (0.1ms)  SELECT  "companies".* FROM "companies" ORDER BY "companies"."id" ASC LIMIT ?  [["LIMIT", 1]]
+  Rendering home/index.html.erb within layouts/application
+  Offer Load (0.5ms)  SELECT "offers".* FROM "offers" ORDER BY "offers"."created_at" ASC
+  Company Load (0.2ms)  SELECT  "companies".* FROM "companies" WHERE "companies"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]
+  Company Load (0.1ms)  SELECT  "companies".* FROM "companies" WHERE "companies"."id" = ? LIMIT ?  [["id", 2], ["LIMIT", 1]]
+  Company Load (0.1ms)  SELECT  "companies".* FROM "companies" WHERE "companies"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]
+  Company Load (0.1ms)  SELECT  "companies".* FROM "companies" WHERE "companies"."id" = ? LIMIT ?  [["id", 2], ["LIMIT", 1]]
+  Company Load (0.1ms)  SELECT  "companies".* FROM "companies" WHERE "companies"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]
+  Company Load (0.1ms)  SELECT  "companies".* FROM "companies" WHERE "companies"."id" = ? LIMIT ?  [["id", 2], ["LIMIT", 1]]
+  Rendered home/index.html.erb within layouts/application (28.3ms)
+Completed 200 OK in 283ms (Views: 258.1ms | ActiveRecord: 2.6ms)
+```
+
+Log, second hit
+
+```
+Started GET "/" for ::1 at 2018-09-07 14:04:48 +0100
+Processing by HomeController#index as HTML
+  Company Load (0.1ms)  SELECT  "companies".* FROM "companies" ORDER BY "companies"."id" ASC LIMIT ?  [["LIMIT", 1]]
+  Rendering home/index.html.erb within layouts/application
+  Offer Load (0.2ms)  SELECT "offers".* FROM "offers" ORDER BY "offers"."created_at" ASC
+  Company Load (0.1ms)  SELECT  "companies".* FROM "companies" WHERE "companies"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]
+  Company Load (0.1ms)  SELECT  "companies".* FROM "companies" WHERE "companies"."id" = ? LIMIT ?  [["id", 2], ["LIMIT", 1]]
+  CACHE Company Load (0.0ms)  SELECT  "companies".* FROM "companies" WHERE "companies"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]
+  CACHE Company Load (0.0ms)  SELECT  "companies".* FROM "companies" WHERE "companies"."id" = ? LIMIT ?  [["id", 2], ["LIMIT", 1]]
+  CACHE Company Load (0.0ms)  SELECT  "companies".* FROM "companies" WHERE "companies"."id" = ? LIMIT ?  [["id", 1], ["LIMIT", 1]]
+  CACHE Company Load (0.0ms)  SELECT  "companies".* FROM "companies" WHERE "companies"."id" = ? LIMIT ?  [["id", 2], ["LIMIT", 1]]
+  Rendered home/index.html.erb within layouts/application (4.9ms)
+Completed 200 OK in 26ms (Views: 21.4ms | ActiveRecord: 0.8ms)
+```
+
 ## Discussion
 
 On the first example I was expecting to see a CACHE Load like we see in the second example, or at least see a Company Load for each record.
+
+Is also interesting to not that in the second example, only one query happens for the company id 1, whereas in the second and third example, we see two hits.
