@@ -77,7 +77,7 @@ view:
 
 ![](https://d.pr/i/yvt9nQ+)
 
-Log
+Log, first time
 
 ```
 Started GET "/" for ::1 at 2018-09-07 13:39:42 +0100
@@ -119,9 +119,9 @@ View
 
 ![](https://d.pr/i/dCFsaC+)
 
-Log, first time:
+Log, first time
 
-```
+``` ruby
 Started GET "/" for ::1 at 2018-09-07 13:36:28 +0100
    (0.6ms)  SELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC
 Processing by HomeController#index as HTML
@@ -140,7 +140,7 @@ Completed 200 OK in 273ms (Views: 243.1ms | ActiveRecord: 2.7ms)
 
 Log, second refresh
 
-``` ruby
+```
 Started GET "/" for ::1 at 2018-09-07 13:36:43 +0100
 Processing by HomeController#index as HTML
   Company Load (0.1ms)  SELECT  "companies".* FROM "companies" ORDER BY "companies"."id" ASC LIMIT ?  [["LIMIT", 1]]
