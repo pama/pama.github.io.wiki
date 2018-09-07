@@ -193,7 +193,7 @@ View:
     <% end %>
   </tbody>
 </table>
-``
+```
 
 Log, first hit
 
