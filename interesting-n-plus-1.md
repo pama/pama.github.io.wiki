@@ -241,3 +241,5 @@ Completed 200 OK in 26ms (Views: 21.4ms | ActiveRecord: 0.8ms)
 On the first example I was expecting to see a CACHE Load like we see in the second example, or at least see a Company Load for each record.
 
 Is also interesting to note that in the first example, only one query happens for the company id 1, whereas in the second and third example, we see two hits.
+
+![](https://d.pr/i/4gZevC+)
