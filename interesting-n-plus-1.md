@@ -242,4 +242,5 @@ On the first example I was expecting to see a CACHE Load like we see in the seco
 
 Is also interesting to note that in the first example, only one query happens for the company id 1, whereas in the second and third example, we see two hits.
 
+![](https://d.pr/i/wooamF+)
 ![](https://d.pr/i/4gZevC+)
