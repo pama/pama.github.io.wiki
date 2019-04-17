@@ -27,7 +27,8 @@ $ xcode-select --install
 To install Howebrew type:
 
 ```console
-$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+$ /usr/bin/ruby -e "$(curl -fsSL
+  https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
 And verify the installation (you should see a message like 'Your system is ready to brew'):
@@ -75,7 +76,7 @@ Rbenv can be installed cloning its repository to ~/.rbenv hidden directory. I pr
 $ brew install rbenv ruby-build
 ```
 
-You should look at caveats. Because I prefer to use ~/.rbenv I ignore RBENV_ROOT setup. To enable shims and autocompletion, open bash_profile and add:
+You should look at caveats. Because I prefer to use ~/.rbenv, I usually ignore RBENV_ROOT setup. To enable shims and autocompletion, open bash_profile and add:
 
 ```
 if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi
@@ -86,19 +87,20 @@ Close your terminal and reopen it.
 ### Install Ruby
 
 ```console
-$ rbenv install 2.1.2
+$ rbenv install 2.5.3
+$ rbenv install 2.6.1
 ```
 
-After installing a new ruby version you should run rehash command:
+After installing a new ruby version you should run the rehash command:
 
 ```console
 $ rbenv rehash
 ```
 
-If you want to make this version as a default:
+To set a default type:
 
 ```console
-$ rbenv global 2.1.2
+$ rbenv global 2.6.1
 ```
 
 Test it:
@@ -107,7 +109,7 @@ Test it:
 $ ruby -v
 ```
 
-If you don't want to install rdoc and/or ri when installing gems:
+If you don't want to install rdoc and/or ri when installing gems type:
 
 ```console
 $ echo gem: --no-document >> ~/.gemrc
